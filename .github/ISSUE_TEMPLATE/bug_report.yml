@@ -1,0 +1,42 @@
+name: Something broke
+description: Report a bug in Pawnstorm
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. A clear report is worth ten vague ones.
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Chrome 131 on Windows 11 / Safari on iPhone 15
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: What happened
+      description: Include the exact steps, what you expected, and what happened instead.
+      placeholder: |
+        1. Started a game as White
+        2. Played Nf3
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: Optional, but very helpful. Paste anything red from DevTools.
+      render: text
+
+  - type: input
+    id: game
+    attributes:
+      label: Game link or PGN
+      description: If it involves a specific game, paste it here.
