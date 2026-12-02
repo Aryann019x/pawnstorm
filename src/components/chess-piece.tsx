@@ -1,0 +1,156 @@
+import type { Color, PieceSymbol } from "chess.js";
+import { cn } from "@/lib/format";
+
+const WHITE_FILL = "#f6eedc";
+const WHITE_STROKE = "#1b251d";
+const BLACK_FILL = "#202a22";
+const BLACK_STROKE = "#0b100c";
+
+interface PieceProps {
+  piece: PieceSymbol;
+  color: Color;
+  className?: string;
+}
+
+export function ChessPiece({ piece, color, className }: PieceProps) {
+  const fill = color === "w" ? WHITE_FILL : BLACK_FILL;
+  const stroke = color === "w" ? WHITE_STROKE : BLACK_STROKE;
+  const strokeWidth = color === "w" ? 1.45 : 1.1;
+
+  const shared = {
+    fill,
+    stroke,
+    strokeWidth,
+    strokeLinejoin: "round" as const,
+    strokeLinecap: "round" as const,
+  };
+
+  return (
+    <svg
+      viewBox="0 0 45 45"
+      aria-hidden="true"
+      className={cn("h-full w-full", className)}
+      style={{
+        filter:
+          color === "w"
+            ? "drop-shadow(0 2px 1px rgba(16, 25, 18, 0.25))"
+            : "drop-shadow(0 2px 1px rgba(8, 12, 9, 0.3))",
+      }}
+    >
+      {piece === "p" ? <Pawn {...shared} /> : null}
+      {piece === "r" ? <Rook {...shared} /> : null}
+      {piece === "n" ? <Knight {...shared} /> : null}
+      {piece === "b" ? <Bishop {...shared} /> : null}
+      {piece === "q" ? <Queen {...shared} /> : null}
+      {piece === "k" ? <King {...shared} /> : null}
+    </svg>
+  );
+}
+
+interface ShapeProps {
+  fill: string;
+  stroke: string;
+  strokeWidth: number;
+  strokeLinejoin: "round";
+  strokeLinecap: "round";
+}
+
+function Pawn(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <path
+        d="M22.5 8.8c3.1 0 5.6 2.5 5.6 5.6 0 1.7-.7 3.2-1.9 4.2.5 3.4 1.6 7.4 4.1 10.8 1.7 2.3 3.2 4.1 4.2 5.5.9 1.2 0 2.9-1.5 2.9H12.2c-1.5 0-2.4-1.7-1.5-2.9 1-1.4 2.5-3.2 4.2-5.5 2.5-3.4 3.6-7.4 4.1-10.8-1.2-1-1.9-2.5-1.9-4.2 0-3.1 2.3-5.6 5.4-5.6Z"
+      />
+      <path
+        d="M15.7 28.6c4.1 1.4 9.5 1.4 13.6 0"
+        fill="none"
+        strokeWidth={props.strokeWidth * 0.8}
+        opacity={0.6}
+      />
+    </g>
+  );
+}
+
+function Rook(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <path d="M10.5 10.6h5.9v4.2h4V10.6h4.2v4.2h4V10.6h5.9v9.2l-2.3 3.1-1.2 8.5H14L12.8 22.9l-2.3-3.1Z" />
+      <path d="M13.8 31.2h17.8l1.7 3.9c.3.8-.2 1.7-1.1 1.7H13.2c-.9 0-1.4-.9-1.1-1.7Z" />
+      <path
+        d="M15.8 18.2h13.8"
+        fill="none"
+        opacity={0.45}
+        strokeWidth={props.strokeWidth * 0.8}
+      />
+    </g>
+  );
+}
+
+function Knight(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <path d="M13.4 36c-.4-3.5.6-6.9 3.1-9.3l7.2-6.8-1.5-4.2-4.3 4.1-2.2-2.2 3.9-6.2c1.4-2.2 3.3-3.4 5.7-3.6l2.6-2.6 1.2 2.9c3.4 1.2 5.2 4 4.7 7.8l-1.6 11.8-1.4 8.3Z" />
+      <circle cx="24.2" cy="12.6" r="0.9" fill={props.stroke} stroke="none" />
+      <path
+        d="M29.8 9.7c1.9 1 3 2.7 3.2 4.8.2 1.6-.2 3.4-.9 5.4M17.7 20.1l2.3 1.9"
+        fill="none"
+        opacity={0.45}
+        strokeWidth={props.strokeWidth * 0.8}
+      />
+    </g>
+  );
+}
+
+function Bishop(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <circle cx="22.5" cy="7.4" r="2.1" />
+      <path d="M22.5 10.2c-5.5 4.2-8.6 8.8-8.6 12.8 0 2.9 2.2 5.1 5.4 5.7h6.4c3.2-.6 5.4-2.8 5.4-5.7 0-4-3.1-8.6-8.6-12.8Z" />
+      <path d="M18.3 30.4h8.4l-1 3.9h-6.4Z" />
+      <path d="M13.2 34.3h18.6c1.3 0 2.3 1 2.3 2.3v0.5H10.9v-0.5c0-1.3 1-2.3 2.3-2.3Z" />
+      <path
+        d="M22.5 15.7v9.1M18.4 20.2h8.2"
+        fill="none"
+        opacity={0.5}
+        strokeWidth={props.strokeWidth * 0.8}
+      />
+    </g>
+  );
+}
+
+function Queen(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <circle cx="11.2" cy="12.4" r="1.65" />
+      <circle cx="17" cy="8.5" r="1.65" />
+      <circle cx="22.5" cy="7.1" r="1.65" />
+      <circle cx="28" cy="8.5" r="1.65" />
+      <circle cx="33.8" cy="12.4" r="1.65" />
+      <path d="M10.5 14.8 14.4 28c4.8 2 11.4 2 16.2 0l3.9-13.2-6 6.5-3.5-10.2-2.5 8.7-2.5-8.7-3.5 10.2Z" />
+      <path d="M15 28.2h15l1 5.2H14Z" />
+      <path d="M13 33.2h19c1.4 0 2.5 1.1 2.5 2.5v0.5H10.5v-0.5c0-1.4 1.1-2.5 2.5-2.5Z" />
+      <path
+        d="M15.6 18.2h13.8"
+        fill="none"
+        opacity={0.35}
+        strokeWidth={props.strokeWidth * 0.8}
+      />
+    </g>
+  );
+}
+
+function King(props: ShapeProps) {
+  return (
+    <g {...props}>
+      <path d="M21 3.8h3v4.3h4.2v3H24v4.2h-3v-4.2h-4.2v-3H21Z" />
+      <path d="M22.5 13.8c3.2 0 6 1.6 7.6 4.3l3.8 8.1c1.2 2.5-.6 5.3-3.3 5.3H14.4c-2.7 0-4.5-2.8-3.3-5.3l3.8-8.1c1.6-2.7 4.4-4.3 7.6-4.3Z" />
+      <path d="M14.4 30.9h16.2l1.2 5.3H13.2Z" />
+      <path
+        d="M17.4 18.9c1.7-1.7 3.4-2.4 5.1-2.4s3.4.7 5.1 2.4M18.1 27.1h8.8"
+        fill="none"
+        opacity={0.45}
+        strokeWidth={props.strokeWidth * 0.8}
+      />
+    </g>
+  );
+}

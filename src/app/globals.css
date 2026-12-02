@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #f3eee2;
+  --color-paper-deep: #e7ddc9;
+  --color-card: #fbf7ed;
+  --color-ink: #18221b;
+  --color-ink-soft: #4f5a4f;
+  --color-pine: #224a37;
+  --color-pine-dark: #173628;
+  --color-moss: #6d8a6b;
+  --color-lime: #deeba0;
+  --color-clay: #c45a3b;
+  --color-line: #d6ccb7;
+  --color-board-light: #eae0c9;
+  --color-board-dark: #57765b;
+}
+
+:root {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 2px;
+}
+
+.shell {
+  width: min(1180px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rule {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.card-surface {
+  background: color-mix(in srgb, var(--color-card) 92%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+.inset-surface {
+  background: color-mix(in srgb, var(--color-paper-deep) 52%, var(--color-card));
+}
+
+.no-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ink) 25%, transparent) transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.no-scrollbar::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  border-radius: 999px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.65s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+.rise-late {
+  animation: rise 0.65s 0.12s cubic-bezier(0.2, 0.65, 0.25, 1) both;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.soft-pulse {
+  animation: soft-pulse 1.8s ease-in-out infinite;
+}
+
+.board-shadow {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--color-card) 60%, transparent) inset,
+    0 24px 60px -30px rgba(23, 42, 30, 0.5);
+}
+
+.play-board {
+  width: 100%;
+  max-width: min(620px, max(340px, calc(100dvh - 285px)));
+}
+
+.analysis-board {
+  width: 100%;
+  max-width: min(620px, max(420px, calc(100dvh - 350px)));
+}
+
+@media (max-width: 1023px) {
+  .play-board,
+  .analysis-board {
+    max-width: 620px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
