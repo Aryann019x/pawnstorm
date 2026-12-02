@@ -1,8 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Serif, Manrope } from "next/font/google";
+import {
+  IBM_Plex_Mono,
+  Instrument_Serif,
+  Jersey_10,
+  Manrope,
+  Pixelify_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ThemeProvider } from "@/components/theme-provider";
+import { THEME_BOOT_SCRIPT } from "@/lib/themes";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -22,6 +30,19 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   variable: "--font-plex-mono",
+  display: "swap",
+});
+
+const jersey = Jersey_10({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-jersey",
+  display: "swap",
+});
+
+const pixelify = Pixelify_Sans({
+  subsets: ["latin"],
+  variable: "--font-pixelify",
   display: "swap",
 });
 
@@ -54,8 +75,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3eee2",
-  colorScheme: "light",
+  themeColor: "#08130c",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -64,14 +85,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable}`}
+      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable} ${jersey.variable} ${pixelify.variable}`}
+      suppressHydrationWarning
     >
       <body>
-        <div className="flex min-h-dvh flex-col">
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </div>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+        <ThemeProvider>
+          <div className="flex min-h-dvh flex-col">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

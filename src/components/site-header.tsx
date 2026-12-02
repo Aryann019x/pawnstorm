@@ -11,6 +11,7 @@ const NAV = [
   { href: "/play", label: "Play" },
   { href: "/analysis", label: "Analysis" },
   { href: "/stats", label: "Stats" },
+  { href: "/themes", label: "Themes" },
 ];
 
 export function SiteHeader() {

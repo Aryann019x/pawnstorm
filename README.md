@@ -21,8 +21,18 @@ Live site: **https://pawnstorm-five.vercel.app**
 - PGN and FEN import
 - Full game review with accuracy, inaccuracies, mistakes, and blunders
 - Rating charts and a complete game history
+- Theme studio with retro presets, pixel pieces, custom fonts, board colours,
+  and background images
 - PGN and JSON export
 - No ads, no accounts, no analytics
+
+### Theme studio
+
+![Pawnstorm theme studio](docs/themes.jpg)
+
+Pixel Grove is the house default. Pawnstorm, Arcade, Game Boy, Newsprint, and
+Blueprint are one click away. You can also build your own theme with custom
+colours, typefaces, pieces, and background images.
 
 ## How it works
 
@@ -104,9 +114,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the production URL if you use a custom domain.
 ## Project layout
 
 ```
-src/app/            pages and routes
-src/components/     board, pieces, header, footer
-src/lib/            engine client, Elo, storage, PGN, review
+src/app/            pages and routes, including /themes
+src/components/     board, pieces, theme provider, header, footer
+src/lib/            engine client, Elo, storage, PGN, review, themes
 public/engine/      Stockfish WASM worker
 ```
 

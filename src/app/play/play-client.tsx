@@ -594,7 +594,15 @@ export function PlayClient() {
                           <Repeat2 className="h-5 w-5 text-ink-soft" />
                         </span>
                       ) : (
-                        <span className="h-10 w-10">
+                        <span
+                          className="flex h-10 w-10 items-center justify-center rounded-md p-1"
+                          style={{
+                            backgroundColor:
+                              option.color === "w"
+                                ? "var(--board-dark)"
+                                : "var(--board-light)",
+                          }}
+                        >
                           <ChessPiece piece={option.piece!} color={option.color!} />
                         </span>
                       )}
@@ -687,7 +695,7 @@ export function PlayClient() {
                     "rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold",
                     category === "casual"
                       ? "bg-paper-deep text-ink-soft"
-                      : "bg-lime/70 text-pine-dark",
+                      : "bg-lime/70 text-[color:var(--color-lime-ink)]",
                   )}
                 >
                   {category === "casual" ? "Casual" : "Rated"}
@@ -714,8 +722,11 @@ export function PlayClient() {
                       {formatRating(selectedLevel.rating)} · Stockfish
                     </p>
                   </div>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 bg-[#26332a] p-2">
-                    <ChessPiece piece="n" color="w" />
+                  <span
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 p-2"
+                    style={{ backgroundColor: "var(--board-light)" }}
+                  >
+                    <ChessPiece piece="n" color="b" />
                   </span>
                 </div>
               </div>
@@ -968,7 +979,10 @@ export function PlayClient() {
                     {opponentLevel.name} · {formatRating(opponentLevel.rating)}
                   </p>
                 </div>
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-paper-deep p-2">
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-full p-2"
+                  style={{ backgroundColor: "var(--board-light)" }}
+                >
                   <ChessPiece piece="n" color="b" />
                 </span>
               </div>
@@ -1034,7 +1048,10 @@ export function PlayClient() {
             >
               {moveRows.length === 0 ? (
                 <div className="flex h-full min-h-[180px] flex-col items-center justify-center text-center">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-paper-deep p-2.5">
+                  <span
+                    className="flex h-12 w-12 items-center justify-center rounded-full p-2.5"
+                    style={{ backgroundColor: "var(--board-light)" }}
+                  >
                     <ChessPiece piece="p" color="b" />
                   </span>
                   <p className="mt-3 text-xs text-ink-soft">
@@ -1102,7 +1119,10 @@ function PlayerBar({
   return (
     <div className="flex items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-card p-1.5">
+        <span
+          className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-card p-1.5"
+          style={isOpponent ? { backgroundColor: "var(--board-light)" } : undefined}
+        >
           {isOpponent ? (
             <ChessPiece piece="n" color="b" />
           ) : (

@@ -5,7 +5,10 @@ import { ChessPiece } from "@/components/chess-piece";
 export default function NotFound() {
   return (
     <div className="shell flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <div className="flex h-24 w-24 items-center justify-center rounded-full bg-paper-deep p-7">
+      <div
+        className="flex h-24 w-24 items-center justify-center rounded-full p-7"
+        style={{ backgroundColor: "var(--board-light)" }}
+      >
         <ChessPiece piece="n" color="b" />
       </div>
       <p className="eyebrow mt-6 text-ink-soft">404</p>

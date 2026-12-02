@@ -84,9 +84,9 @@ function noteGlyph(note: "inaccuracy" | "mistake" | "blunder"): string {
 }
 
 function noteClass(note: "inaccuracy" | "mistake" | "blunder"): string {
-  if (note === "blunder") return "text-clay";
-  if (note === "mistake") return "text-[#a5662c]";
-  return "text-[#95752f]";
+  if (note === "blunder") return "move-blunder";
+  if (note === "mistake") return "move-mistake";
+  return "move-inaccuracy";
 }
 
 function EvalBar({
@@ -100,15 +100,16 @@ function EvalBar({
 
   return (
     <div
-      className="relative hidden w-3.5 shrink-0 overflow-hidden rounded-full border border-ink/20 bg-[#26332a] sm:block"
+      className="relative hidden w-3.5 shrink-0 overflow-hidden rounded-full border border-ink/20 sm:block"
+      style={{ backgroundColor: "var(--board-frame)" }}
       title="Evaluation bar"
     >
       <div
         className={cn(
-          "absolute inset-x-0 bg-[#efe6d2] transition-[height] duration-300",
+          "absolute inset-x-0 transition-[height] duration-300",
           orientation === "w" ? "bottom-0" : "top-0",
         )}
-        style={{ height: `${percentage}%` }}
+        style={{ height: `${percentage}%`, backgroundColor: "var(--piece-light)" }}
       />
     </div>
   );
@@ -139,8 +140,8 @@ function EvalGraph({ points }: { points: { ply: number; cp: number }[] }) {
       <svg viewBox={`0 0 ${width} ${height}`} className="mt-2 h-auto w-full">
         <defs>
           <linearGradient id="review-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#224a37" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#224a37" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--color-pine)" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="var(--color-pine)" stopOpacity="0" />
           </linearGradient>
         </defs>
         <line
@@ -148,7 +149,7 @@ function EvalGraph({ points }: { points: { ply: number; cp: number }[] }) {
           y1="44"
           x2={width}
           y2="44"
-          stroke="#18221b"
+          stroke="var(--color-ink)"
           strokeOpacity="0.15"
           strokeDasharray="3 4"
         />
@@ -156,7 +157,7 @@ function EvalGraph({ points }: { points: { ply: number; cp: number }[] }) {
         <polyline
           points={line}
           fill="none"
-          stroke="#224a37"
+          stroke="var(--color-pine)"
           strokeWidth="2"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -295,7 +296,13 @@ function ReviewCard({
           <div key={side.label} className="rounded-xl bg-paper p-3.5">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5 text-[11px] font-semibold">
-                <span className="h-5 w-5">
+                <span
+                  className="flex h-6 w-6 items-center justify-center rounded-sm p-0.5"
+                  style={{
+                    backgroundColor:
+                      side.color === "w" ? "var(--board-dark)" : "var(--board-light)",
+                  }}
+                >
                   <ChessPiece piece="k" color={side.color} />
                 </span>
                 {side.label}
@@ -894,8 +901,8 @@ export function AnalysisClient() {
                 >
                   <span
                     className={cn(
-                      "absolute top-0.5 h-4 w-4 rounded-full bg-paper transition-transform",
-                      engineOn ? "translate-x-[18px]" : "translate-x-0.5",
+                      "absolute left-0.5 top-0.5 h-4 w-4 rounded-full bg-paper transition-transform",
+                      engineOn ? "translate-x-[16px]" : "translate-x-0",
                     )}
                   />
                 </button>

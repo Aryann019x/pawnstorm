@@ -1,50 +1,15 @@
-import type { Color, PieceSymbol } from "chess.js";
-import { cn } from "@/lib/format";
+"use client";
 
-const WHITE_FILL = "#f6eedc";
-const WHITE_STROKE = "#1b251d";
-const BLACK_FILL = "#202a22";
-const BLACK_STROKE = "#0b100c";
+import type { Color, PieceSymbol } from "chess.js";
+import { useTheme } from "./theme-provider";
+import type { PieceStyle } from "@/lib/themes";
+import { cn } from "@/lib/format";
 
 interface PieceProps {
   piece: PieceSymbol;
   color: Color;
   className?: string;
-}
-
-export function ChessPiece({ piece, color, className }: PieceProps) {
-  const fill = color === "w" ? WHITE_FILL : BLACK_FILL;
-  const stroke = color === "w" ? WHITE_STROKE : BLACK_STROKE;
-  const strokeWidth = color === "w" ? 1.45 : 1.1;
-
-  const shared = {
-    fill,
-    stroke,
-    strokeWidth,
-    strokeLinejoin: "round" as const,
-    strokeLinecap: "round" as const,
-  };
-
-  return (
-    <svg
-      viewBox="0 0 45 45"
-      aria-hidden="true"
-      className={cn("h-full w-full", className)}
-      style={{
-        filter:
-          color === "w"
-            ? "drop-shadow(0 2px 1px rgba(16, 25, 18, 0.25))"
-            : "drop-shadow(0 2px 1px rgba(8, 12, 9, 0.3))",
-      }}
-    >
-      {piece === "p" ? <Pawn {...shared} /> : null}
-      {piece === "r" ? <Rook {...shared} /> : null}
-      {piece === "n" ? <Knight {...shared} /> : null}
-      {piece === "b" ? <Bishop {...shared} /> : null}
-      {piece === "q" ? <Queen {...shared} /> : null}
-      {piece === "k" ? <King {...shared} /> : null}
-    </svg>
-  );
+  pieceSet?: PieceStyle;
 }
 
 interface ShapeProps {
@@ -55,12 +20,214 @@ interface ShapeProps {
   strokeLinecap: "round";
 }
 
+export function ChessPiece({ piece, color, className, pieceSet }: PieceProps) {
+  const { theme } = useTheme();
+  const set = pieceSet ?? theme.pieces;
+  const fill = color === "w" ? "var(--piece-light)" : "var(--piece-dark)";
+  const stroke =
+    color === "w" ? "var(--piece-light-stroke)" : "var(--piece-dark-stroke)";
+  const strokeWidth = color === "w" ? 1.45 : 1.1;
+
+  return (
+    <svg
+      viewBox="0 0 45 45"
+      aria-hidden="true"
+      className={cn("h-full w-full", className)}
+      style={{
+        filter:
+          color === "w"
+            ? "drop-shadow(0 2px 1px rgba(10, 15, 11, 0.28))"
+            : "drop-shadow(0 2px 1px rgba(4, 8, 5, 0.3))",
+      }}
+    >
+      {set === "pixel" ? (
+        <PixelPiece piece={piece} fill={fill} stroke={stroke} />
+      ) : (
+        <ClassicPiece
+          piece={piece}
+          fill={fill}
+          stroke={stroke}
+          strokeWidth={strokeWidth}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+      )}
+    </svg>
+  );
+}
+
+function ClassicPiece({
+  piece,
+  ...props
+}: ShapeProps & { piece: PieceSymbol }) {
+  return (
+    <>
+      {piece === "p" ? <Pawn {...props} /> : null}
+      {piece === "r" ? <Rook {...props} /> : null}
+      {piece === "n" ? <Knight {...props} /> : null}
+      {piece === "b" ? <Bishop {...props} /> : null}
+      {piece === "q" ? <Queen {...props} /> : null}
+      {piece === "k" ? <King {...props} /> : null}
+    </>
+  );
+}
+
+const PIXEL_MAPS: Record<PieceSymbol, string[]> = {
+  p: [
+    "................",
+    "................",
+    "......####......",
+    ".....######.....",
+    ".....######.....",
+    ".....######.....",
+    "......####......",
+    ".......##.......",
+    "......####......",
+    ".....######.....",
+    ".....######.....",
+    "....########....",
+    "....########....",
+    "...##########...",
+    "...##########...",
+    "................",
+  ],
+  r: [
+    "................",
+    "...##..##..##...",
+    "...##..##..##...",
+    "...##..##..##...",
+    "...##########...",
+    "...##########...",
+    "....########....",
+    "....########....",
+    "....########....",
+    "....########....",
+    "...##########...",
+    "...##########...",
+    "..############..",
+    "..############..",
+    "..############..",
+    "................",
+  ],
+  n: [
+    "................",
+    "..........##....",
+    ".........###....",
+    "........####....",
+    ".......#####....",
+    "......######....",
+    ".....##.####....",
+    "....##o..###....",
+    "....##...###....",
+    "...#########....",
+    "..##########....",
+    "..##########....",
+    "...#########....",
+    "....########....",
+    "...##########...",
+    "................",
+  ],
+  b: [
+    "................",
+    ".......##.......",
+    "......####......",
+    ".....######.....",
+    "....########....",
+    "....###..###....",
+    "....###..###....",
+    "....########....",
+    ".....######.....",
+    "....########....",
+    "....########....",
+    "...##########...",
+    "...##########...",
+    "..############..",
+    "..############..",
+    "................",
+  ],
+  q: [
+    "................",
+    "...#...#...#....",
+    "..###.###.###...",
+    "..###.###.###...",
+    "..###########...",
+    "...#########....",
+    "...#########....",
+    "....#######.....",
+    "....#######.....",
+    "....#######.....",
+    "...#########....",
+    "...#########....",
+    "..###########...",
+    "..###########...",
+    "..###########...",
+    "................",
+  ],
+  k: [
+    "................",
+    ".......##.......",
+    ".......##.......",
+    "....########....",
+    ".......##.......",
+    ".......##.......",
+    "....########....",
+    "...##########...",
+    "...##########...",
+    "....########....",
+    "....########....",
+    "...##########...",
+    "...##########...",
+    "..############..",
+    "..############..",
+    "................",
+  ],
+};
+
+function PixelPiece({
+  piece,
+  fill,
+  stroke,
+}: {
+  piece: PieceSymbol;
+  fill: string;
+  stroke: string;
+}) {
+  const map = PIXEL_MAPS[piece] ?? PIXEL_MAPS.p;
+  const solid: { x: number; y: number }[] = [];
+  const detail: { x: number; y: number }[] = [];
+
+  map.forEach((row, y) => {
+    row.split("").forEach((cell, x) => {
+      if (cell === "#") solid.push({ x, y });
+      if (cell === "o") detail.push({ x, y });
+    });
+  });
+
+  const block = (x: number, y: number) =>
+    `M${x} ${y}h1v1h-1z`;
+  const expanded = (x: number, y: number) =>
+    `M${x - 0.16} ${y - 0.16}h1.32v1.32h-1.32z`;
+
+  const outlinePath = [...solid, ...detail].map((cell) => expanded(cell.x, cell.y)).join("");
+  const fillPath = solid.map((cell) => block(cell.x, cell.y)).join("");
+  const detailPath = detail.map((cell) => block(cell.x, cell.y)).join("");
+
+  return (
+    <g
+      transform="translate(4.9 4.9) scale(2.2)"
+      shapeRendering="crispEdges"
+    >
+      <path d={outlinePath} style={{ fill: stroke }} />
+      <path d={fillPath} style={{ fill }} />
+      {detailPath ? <path d={detailPath} style={{ fill: stroke }} /> : null}
+    </g>
+  );
+}
+
 function Pawn(props: ShapeProps) {
   return (
     <g {...props}>
-      <path
-        d="M22.5 8.8c3.1 0 5.6 2.5 5.6 5.6 0 1.7-.7 3.2-1.9 4.2.5 3.4 1.6 7.4 4.1 10.8 1.7 2.3 3.2 4.1 4.2 5.5.9 1.2 0 2.9-1.5 2.9H12.2c-1.5 0-2.4-1.7-1.5-2.9 1-1.4 2.5-3.2 4.2-5.5 2.5-3.4 3.6-7.4 4.1-10.8-1.2-1-1.9-2.5-1.9-4.2 0-3.1 2.3-5.6 5.4-5.6Z"
-      />
+      <path d="M22.5 8.8c3.1 0 5.6 2.5 5.6 5.6 0 1.7-.7 3.2-1.9 4.2.5 3.4 1.6 7.4 4.1 10.8 1.7 2.3 3.2 4.1 4.2 5.5.9 1.2 0 2.9-1.5 2.9H12.2c-1.5 0-2.4-1.7-1.5-2.9 1-1.4 2.5-3.2 4.2-5.5 2.5-3.4 3.6-7.4 4.1-10.8-1.2-1-1.9-2.5-1.9-4.2 0-3.1 2.3-5.6 5.4-5.6Z" />
       <path
         d="M15.7 28.6c4.1 1.4 9.5 1.4 13.6 0"
         fill="none"
@@ -143,7 +310,7 @@ function King(props: ShapeProps) {
   return (
     <g {...props}>
       <path d="M21 3.8h3v4.3h4.2v3H24v4.2h-3v-4.2h-4.2v-3H21Z" />
-      <path d="M22.5 13.8c3.2 0 6 1.6 7.6 4.3l3.8 8.1c1.2 2.5-.6 5.3-3.3 5.3H14.4c-2.7 0-4.5-2.8-3.3-5.3l3.8-8.1c1.6-2.7 4.4-4.3 7.6-4.3Z" />
+      <path d="M22.5 13.8c3.2 0 6 1.6 7.6 4.3l3.8 8.1c1.2 2.5-.6 5.3-3.3 5.3H14.4c-2.7 0-4.5-2.8-3.3-5.3l3.8-8.1c1.6-2.7 4.3-4.3 7.6-4.3Z" />
       <path d="M14.4 30.9h16.2l1.2 5.3H13.2Z" />
       <path
         d="M17.4 18.9c1.7-1.7 3.4-2.4 5.1-2.4s3.4.7 5.1 2.4M18.1 27.1h8.8"

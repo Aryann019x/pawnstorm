@@ -121,8 +121,8 @@ function RatingChart({
     >
       <defs>
         <linearGradient id="stats-chart-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#224a37" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="#224a37" stopOpacity="0" />
+          <stop offset="0%" stopColor="var(--color-pine)" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="var(--color-pine)" stopOpacity="0" />
         </linearGradient>
       </defs>
       {[0.2, 0.5, 0.8].map((position) => (
@@ -132,7 +132,7 @@ function RatingChart({
           x2={width - pad.right}
           y1={pad.top + position * (height - pad.top - pad.bottom)}
           y2={pad.top + position * (height - pad.top - pad.bottom)}
-          stroke="#18221b"
+          stroke="var(--color-ink)"
           strokeOpacity="0.08"
           strokeDasharray="3 5"
         />
@@ -143,7 +143,7 @@ function RatingChart({
           <polyline
             points={line}
             fill="none"
-            stroke="#224a37"
+            stroke="var(--color-pine)"
             strokeWidth="2.5"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -152,8 +152,8 @@ function RatingChart({
             cx={points[points.length - 1].x}
             cy={points[points.length - 1].y}
             r="5"
-            fill="#fbf7ed"
-            stroke="#224a37"
+            fill="var(--color-card)"
+            stroke="var(--color-pine)"
             strokeWidth="2.5"
           />
         </>
@@ -164,7 +164,7 @@ function RatingChart({
             x2={width - pad.right}
             y1={height / 2}
             y2={height / 2}
-            stroke="#224a37"
+            stroke="var(--color-pine)"
             strokeWidth="2"
             strokeDasharray="1 7"
             strokeLinecap="round"
@@ -173,8 +173,8 @@ function RatingChart({
             cx={width - pad.right}
             cy={height / 2}
             r="5"
-            fill="#fbf7ed"
-            stroke="#224a37"
+            fill="var(--color-card)"
+            stroke="var(--color-pine)"
             strokeWidth="2.5"
           />
         </>
@@ -400,10 +400,11 @@ export function StatsClient() {
                   </p>
                 </div>
                 <span
-                  className={cn(
-                    "flex h-11 w-11 items-center justify-center rounded-xl p-2.5",
-                    active ? "bg-paper/10" : "bg-paper-deep",
-                  )}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl p-2"
+                  style={{
+                    backgroundColor:
+                      active ? "var(--board-dark)" : "var(--board-light)",
+                  }}
                 >
                   <ChessPiece
                     piece={CATEGORY_PIECE[item]}
@@ -420,7 +421,7 @@ export function StatsClient() {
                     className={cn(
                       "rounded-full px-2 py-0.5 font-mono text-[10px] font-medium",
                       active
-                        ? "bg-paper/10 text-lime"
+                        ? "bg-lime/80 text-[color:var(--color-lime-ink)]"
                         : delta >= 0
                           ? "bg-pine/10 text-pine"
                           : "bg-clay/10 text-clay",
@@ -494,12 +495,12 @@ export function StatsClient() {
           <p className="text-xs font-semibold text-ink-soft">All games</p>
           <div className="mt-4 flex items-center gap-5">
             <div
-              className="relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
+              className="chart-donut relative flex h-28 w-28 shrink-0 items-center justify-center rounded-full"
               style={{
-                background: `conic-gradient(#224a37 0 ${winPct}%, #b78949 ${winPct}% ${winPct + drawPct}%, #c45a3b ${winPct + drawPct}% 100%)`,
+                background: `conic-gradient(var(--color-pine) 0 ${winPct}%, var(--color-moss) ${winPct}% ${winPct + drawPct}%, var(--color-clay) ${winPct + drawPct}% 100%)`,
               }}
             >
-              <div className="flex h-[84px] w-[84px] flex-col items-center justify-center rounded-full bg-card">
+              <div className="chart-donut flex h-[84px] w-[84px] flex-col items-center justify-center rounded-full bg-card">
                 <span className="display text-2xl leading-none">
                   {overallRecord.total > 0 ? Math.round(winPct) : 0}%
                 </span>
@@ -511,7 +512,7 @@ export function StatsClient() {
             <div className="min-w-0 flex-1 space-y-2.5">
               {[
                 ["Wins", overallRecord.wins, "bg-pine"],
-                ["Draws", overallRecord.draws, "bg-[#b78949]"],
+                ["Draws", overallRecord.draws, "bg-moss"],
                 ["Losses", overallRecord.losses, "bg-clay"],
               ].map(([label, value, color]) => (
                 <div key={label as string} className="flex items-center justify-between gap-3">
@@ -586,9 +587,12 @@ export function StatsClient() {
 
         {filteredGames.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
-            <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-paper-deep p-5">
+            <div
+              className="relative flex h-20 w-20 items-center justify-center rounded-full p-5"
+              style={{ backgroundColor: "var(--board-light)" }}
+            >
               <ChessPiece piece="p" color="b" />
-              <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-lime text-[10px] font-semibold">
+              <span className="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-lime text-[10px] font-semibold text-[color:var(--color-lime-ink)]">
                 0
               </span>
             </div>
@@ -753,7 +757,7 @@ export function StatsClient() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="rounded-full bg-clay px-4 py-2.5 text-xs font-semibold text-paper hover:bg-[#ae4a2d]"
+                className="rounded-full bg-clay px-4 py-2.5 text-xs font-semibold text-paper hover:opacity-90"
               >
                 Delete everything
               </button>
