@@ -6,7 +6,9 @@ Pawnstorm is a complete chess app that doesn't ask for an account, an email, or
 a subscription. Play against Stockfish, review the whole game, and keep a real
 Elo rating. Everything runs in the browser.
 
-Live site: **coming soon**
+Live site: **https://pawnstorm-five.vercel.app**
+
+![Pawnstorm](docs/screenshot.jpg)
 
 ## What's in it
 
