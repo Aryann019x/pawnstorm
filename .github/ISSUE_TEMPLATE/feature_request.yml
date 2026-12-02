@@ -1,0 +1,27 @@
+name: Idea
+description: Suggest something that would make Pawnstorm better
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should the app do, and why is it useful?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other ways to solve it
+      description: Optional. What did you try or consider?
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Keep it free
+      description: Pawnstorm has no paid tier and no accounts.
+      options:
+        - label: This feature can work without a paid service or user account.
+          required: true

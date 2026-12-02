@@ -2,6 +2,8 @@
 
 Free chess, real analysis.
 
+[![Flight check](https://github.com/Aryann019x/pawnstorm/actions/workflows/ci.yml/badge.svg)](https://github.com/Aryann019x/pawnstorm/actions/workflows/ci.yml)
+
 Pawnstorm is a complete chess app that doesn't ask for an account, an email, or
 a subscription. Play against Stockfish, review the whole game, and keep a real
 Elo rating. Everything runs in the browser.
