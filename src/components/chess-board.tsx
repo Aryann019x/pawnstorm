@@ -29,8 +29,6 @@ interface ChessBoardProps {
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1] as const;
-const LIGHT = "#e9dfc7";
-const DARK = "#55745a";
 
 function parseBoard(fen: string): Map<Square, BoardPiece> {
   const pieces = new Map<Square, BoardPiece>();
@@ -96,41 +94,40 @@ function BoardArrows({
         const lineEndY = tipY - uy * 0.28;
         const px = -uy;
         const py = ux;
-        const tone =
-          arrow.tone === "alt"
-            ? { core: "#f1a477", edge: "#45251a" }
-            : { core: "#e1ee9b", edge: "#1b2b1e" };
+        const coreClass =
+          arrow.tone === "alt" ? "board-arrow-alt" : "board-arrow-core";
 
         return (
-          <g key={`${arrow.from}-${arrow.to}-${index}`} opacity={0.88}>
+          <g key={`${arrow.from}-${arrow.to}-${index}`} opacity={0.9}>
             <line
               x1={sx}
               y1={sy}
               x2={lineEndX}
               y2={lineEndY}
-              stroke={tone.edge}
-              strokeWidth={0.15}
+              stroke="var(--board-arrow-edge)"
+              strokeWidth={0.16}
               strokeLinecap="round"
             />
             <line
+              className={coreClass}
               x1={sx}
               y1={sy}
               x2={lineEndX}
               y2={lineEndY}
-              stroke={tone.core}
               strokeWidth={0.085}
               strokeLinecap="round"
             />
             <polygon
               points={`${tipX},${tipY} ${tipX - ux * 0.34 + px * 0.2},${tipY - uy * 0.34 + py * 0.2} ${tipX - ux * 0.34 - px * 0.2},${tipY - uy * 0.34 - py * 0.2}`}
-              fill={tone.edge}
-              stroke={tone.edge}
+              fill="var(--board-arrow-edge)"
+              stroke="var(--board-arrow-edge)"
               strokeWidth={0.035}
               strokeLinejoin="round"
             />
             <polygon
+              className={coreClass}
+              strokeWidth={0}
               points={`${tipX - ux * 0.04},${tipY - uy * 0.04} ${tipX - ux * 0.3 + px * 0.14},${tipY - uy * 0.3 + py * 0.14} ${tipX - ux * 0.3 - px * 0.14},${tipY - uy * 0.3 - py * 0.14}`}
-              fill={tone.core}
             />
           </g>
         );
@@ -250,11 +247,11 @@ export function ChessBoard({
   return (
     <div
       className={cn(
-        "board-shadow relative w-full rounded-[13px] border border-[#1d3125] bg-[#21392a] p-1.5 sm:p-2",
+        "board-shell board-shadow relative w-full rounded-[13px] p-1.5 sm:p-2",
         className,
       )}
     >
-      <div className="relative aspect-square w-full overflow-hidden rounded-[7px]">
+      <div className="board-inner relative aspect-square w-full overflow-hidden rounded-[7px]">
         <div
           role="grid"
           aria-label="Chess board"
@@ -310,35 +307,32 @@ export function ChessBoard({
                   draggable={canDrag}
                   className={cn(
                     "relative flex touch-manipulation select-none items-center justify-center p-0",
+                    dark ? "board-square-dark" : "board-square-light",
                     interactive && piece ? "cursor-grab active:cursor-grabbing" : "",
                     !interactive && "cursor-default",
                   )}
-                  style={{ backgroundColor: dark ? DARK : LIGHT }}
                 >
                   {isLastMove ? (
-                    <span className="pointer-events-none absolute inset-0 z-0 bg-[#e7d27b]/35" />
+                    <span className="board-last-move pointer-events-none absolute inset-0 z-0" />
                   ) : null}
 
                   {isSelected ? (
-                    <span className="pointer-events-none absolute inset-0 z-0 bg-[#ddeb9c]/40 shadow-[inset_0_0_0_3px_rgba(27,43,30,0.28)]" />
+                    <span className="board-selected pointer-events-none absolute inset-0 z-0" />
                   ) : null}
 
                   {isChecked ? (
-                    <span className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle,rgba(184,54,38,0.62),rgba(184,54,38,0.08)_68%)]" />
+                    <span className="board-check pointer-events-none absolute inset-0 z-0" />
                   ) : null}
 
                   {showCoordinates ? (
                     <>
                       {fileIndex === 0 ? (
                         <span
-                          className="pointer-events-none absolute left-[5px] top-[3px] z-20 font-mono text-[8px] font-medium sm:text-[9px]"
+                          className="board-coord pointer-events-none absolute left-[5px] top-[3px] z-20"
                           style={{
                             color: dark
-                              ? "rgba(243,238,226,0.62)"
-                              : "rgba(34,58,42,0.6)",
-                            textShadow: dark
-                              ? "0 1px 1px rgba(0,0,0,0.35)"
-                              : "0 1px 1px rgba(255,255,255,0.2)",
+                              ? "var(--board-coord-dark)"
+                              : "var(--board-coord-light)",
                           }}
                         >
                           {rank}
@@ -347,14 +341,11 @@ export function ChessBoard({
                       {rank ===
                       (orientation === "w" ? 1 : 8) ? (
                         <span
-                          className="pointer-events-none absolute bottom-[2px] right-[4px] z-20 font-mono text-[8px] font-medium sm:text-[9px]"
+                          className="board-coord pointer-events-none absolute bottom-[2px] right-[4px] z-20"
                           style={{
                             color: dark
-                              ? "rgba(243,238,226,0.62)"
-                              : "rgba(34,58,42,0.6)",
-                            textShadow: dark
-                              ? "0 1px 1px rgba(0,0,0,0.35)"
-                              : "0 1px 1px rgba(255,255,255,0.2)",
+                              ? "var(--board-coord-dark)"
+                              : "var(--board-coord-light)",
                           }}
                         >
                           {FILES[actualFileIndex]}
@@ -370,11 +361,11 @@ export function ChessBoard({
                   ) : null}
 
                   {isTarget && !isCapture ? (
-                    <span className="pointer-events-none absolute left-1/2 top-1/2 z-10 h-[20%] w-[20%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#e5efab]/80 shadow-[0_0_0_1px_rgba(22,35,25,0.22)]" />
+                    <span className="board-dot pointer-events-none absolute left-1/2 top-1/2 z-10 h-[20%] w-[20%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
                   ) : null}
 
                   {isCapture ? (
-                    <span className="pointer-events-none absolute inset-[5%] z-10 rounded-full border-[3px] border-[#e5efab]/85 shadow-[inset_0_0_0_1px_rgba(22,35,25,0.15)]" />
+                    <span className="board-capture pointer-events-none absolute inset-[5%] z-10 rounded-full" />
                   ) : null}
                 </button>
               );

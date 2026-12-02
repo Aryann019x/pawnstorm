@@ -15,10 +15,10 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#f3eee2",
+          backgroundColor: "#08130c",
           padding: "64px 72px",
           fontFamily: "sans-serif",
-          color: "#18221b",
+          color: "#e7f8d7",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
@@ -29,11 +29,12 @@ export default function OpengraphImage() {
               justifyContent: "center",
               width: 58,
               height: 58,
-              borderRadius: 16,
-              backgroundColor: "#224a37",
-              color: "#ede4d0",
+              borderRadius: 4,
+              backgroundColor: "#112417",
+              color: "#f4ffe7",
               fontSize: 38,
               paddingTop: 6,
+              border: "1px solid #3c6548",
             }}
           >
             ♟
@@ -47,7 +48,7 @@ export default function OpengraphImage() {
                 fontSize: 14,
                 letterSpacing: "0.16em",
                 textTransform: "uppercase",
-                color: "#4f5a4f",
+                color: "#8db07a",
               }}
             >
               Free chess, actually free
@@ -73,7 +74,7 @@ export default function OpengraphImage() {
               letterSpacing: "-0.04em",
               fontFamily: "Georgia, serif",
               fontStyle: "italic",
-              color: "#224a37",
+              color: "#a3e635",
             }}
           >
             Not a demo.
@@ -88,8 +89,8 @@ export default function OpengraphImage() {
             marginTop: "auto",
           }}
         >
-          <span style={{ fontSize: 24, color: "#4f5a4f" }}>
-            Play · Analyse · Ratings · Stockfish
+          <span style={{ fontSize: 24, color: "#8db07a" }}>
+            Play · Analyse · Ratings · Theme studio
           </span>
           <div style={{ display: "flex", flexDirection: "row", gap: 4 }}>
             {squares.map((square) => (
@@ -98,8 +99,8 @@ export default function OpengraphImage() {
                 style={{
                   width: 34,
                   height: 34,
-                  borderRadius: 5,
-                  backgroundColor: square % 2 === 0 ? "#55745a" : "#e9dfc7",
+                  borderRadius: 2,
+                  backgroundColor: square % 2 === 0 ? "#3c6548" : "#c8dfa3",
                 }}
               />
             ))}

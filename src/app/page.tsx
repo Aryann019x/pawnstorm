@@ -154,7 +154,7 @@ export default function HomePage() {
                     5. Nxe5! Bxd1 6. Bxf7+ Ke7 7. Nd5#
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-lime px-2 py-0.5 font-mono text-[10px] font-semibold">
+                <span className="shrink-0 rounded-full bg-lime px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--color-lime-ink)]">
                   Mate in 2
                 </span>
               </div>
@@ -220,7 +220,10 @@ export default function HomePage() {
                 <span className="font-mono text-[11px] tracking-[0.14em] text-ink-soft">
                   {feature.number}
                 </span>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-pine/10 p-2.5">
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-xl p-2.5"
+                  style={{ backgroundColor: "var(--board-light)" }}
+                >
                   <ChessPiece piece={feature.piece} color="b" />
                 </span>
               </div>
@@ -240,6 +243,52 @@ export default function HomePage() {
             </article>
           ))}
         </div>
+
+        <Link
+          href="/themes"
+          className="card-surface group mt-4 grid gap-6 rounded-2xl p-6 transition-colors hover:border-ink/30 md:grid-cols-[0.8fr_1.2fr] md:items-center sm:p-7"
+        >
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              ["#08130c", "#c8dfa3", "#3c6548", "#a3e635"],
+              ["#080711", "#262444", "#3d2c63", "#ff4d9d"],
+              ["#f3eee2", "#eae0c9", "#57765b", "#224a37"],
+            ].map((palette, index) => (
+              <div
+                key={palette[0]}
+                className="overflow-hidden rounded-lg border border-ink/15"
+              >
+                <div className="grid grid-cols-2 grid-rows-2">
+                  {palette.map((color) => (
+                    <span
+                      key={color}
+                      className="aspect-square"
+                      style={{ backgroundColor: color }}
+                    />
+                  ))}
+                </div>
+                <p className="border-t border-ink/10 px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-soft">
+                  {index === 0 ? "Pixel Grove" : index === 1 ? "Arcade" : "Pawnstorm"}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div>
+            <p className="eyebrow text-ink-soft">05 / the paint shop</p>
+            <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em]">
+              Paint it however you like.
+            </h3>
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+              Pixel pieces, CRT palettes, serif or 8-bit type, custom boards, and
+              your own background. Pixel Grove is the house default. Nothing is
+              behind a paywall.
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-pine transition-colors group-hover:text-clay">
+              Open the theme studio
+              <CornerDownRight className="h-4 w-4" />
+            </span>
+          </div>
+        </Link>
       </section>
 
       <section className="shell pt-20 sm:pt-28">
@@ -266,7 +315,7 @@ export default function HomePage() {
                   "Your games never leave your device",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-lime text-pine">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-lime text-[color:var(--color-lime-ink)]">
                       <Check className="h-3 w-3" strokeWidth={3} />
                     </span>
                     <span className="text-paper/85">{item}</span>
@@ -276,7 +325,7 @@ export default function HomePage() {
 
               <Link
                 href="/analysis"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-pine-dark transition-colors hover:bg-[#e7f2b6]"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-[color:var(--color-lime-ink)] transition-opacity hover:opacity-90"
               >
                 Try the analysis board
                 <ArrowUpRight className="h-4 w-4" />
@@ -301,8 +350,14 @@ export default function HomePage() {
                     <span className="font-semibold text-ink">+1.8</span>
                     <span>Black</span>
                   </div>
-                  <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#26332a]">
-                    <div className="h-full w-[66%] rounded-full bg-[#e9dfc7]" />
+                  <div
+                    className="mt-2 h-2 overflow-hidden rounded-full"
+                    style={{ backgroundColor: "var(--board-frame)" }}
+                  >
+                    <div
+                      className="h-full w-[66%] rounded-full"
+                      style={{ backgroundColor: "var(--piece-light)" }}
+                    />
                   </div>
                 </div>
 
@@ -395,8 +450,8 @@ export default function HomePage() {
               <svg viewBox="0 0 360 110" className="mt-3 h-auto w-full">
                 <defs>
                   <linearGradient id="rating-fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#224a37" stopOpacity="0.18" />
-                    <stop offset="100%" stopColor="#224a37" stopOpacity="0" />
+                    <stop offset="0%" stopColor="var(--color-pine)" stopOpacity="0.18" />
+                    <stop offset="100%" stopColor="var(--color-pine)" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 {[20, 50, 80].map((y) => (
@@ -406,7 +461,7 @@ export default function HomePage() {
                     y1={y}
                     x2="360"
                     y2={y}
-                    stroke="#18221b"
+                    stroke="var(--color-ink)"
                     strokeOpacity="0.08"
                     strokeDasharray="3 4"
                   />
@@ -418,14 +473,21 @@ export default function HomePage() {
                 <polyline
                   points={RATING_POINTS.map(([x, y]) => `${x},${y}`).join(" ")}
                   fill="none"
-                  stroke="#224a37"
+                  stroke="var(--color-pine)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
                 {RATING_POINTS.slice(-1).map(([x, y]) => (
                   <g key={`${x}-${y}`}>
-                    <circle cx={x - 4} cy={y} r="5" fill="#fbf7ed" stroke="#224a37" strokeWidth="2.5" />
+                    <circle
+                      cx={x - 4}
+                      cy={y}
+                      r="5"
+                      fill="var(--color-card)"
+                      stroke="var(--color-pine)"
+                      strokeWidth="2.5"
+                    />
                   </g>
                 ))}
               </svg>
@@ -548,7 +610,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/play"
-                className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-pine-dark transition-colors hover:bg-[#e8f2b7]"
+                className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-[color:var(--color-lime-ink)] transition-opacity hover:opacity-90"
               >
                 Start a game
                 <ArrowRight className="h-4 w-4" />

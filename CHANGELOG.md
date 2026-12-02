@@ -2,6 +2,19 @@
 
 Notable changes to Pawnstorm. Releases are tagged in Git.
 
+## 0.2.0 — Theme Forge
+
+- Theme studio with live board and interface preview
+- Six presets: Pixel Grove, Pawnstorm, Arcade, Game Boy, Newsprint, and Blueprint
+- Pixel Grove is now the default theme
+- Classic and 8-bit pixel piece sets
+- Editorial, pixel, terminal, and clean typefaces
+- Custom interface, board, and piece colours
+- Solid, grid, scanline, dot, gradient, and image backgrounds
+- Upload an image or use a URL for a custom background
+- Save unlimited custom themes in the browser
+- Theme survives navigation and reloads without a flash of the wrong skin
+
 ## 0.1.0 — Mark I
 
 First flight.

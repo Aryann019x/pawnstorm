@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme {
   --color-paper: #f3eee2;
   --color-paper-deep: #e7ddc9;
   --color-card: #fbf7ed;
@@ -12,14 +12,35 @@
   --color-lime: #deeba0;
   --color-clay: #c45a3b;
   --color-line: #d6ccb7;
-  --color-board-light: #eae0c9;
-  --color-board-dark: #57765b;
 }
 
 :root {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument), Georgia, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --board-light: #eae0c9;
+  --board-dark: #57765b;
+  --board-frame: #21392a;
+  --color-lime-ink: #11150f;
+  --board-edge: #1d3125;
+  --board-highlight: #deeba0;
+  --board-arrow: #deeba0;
+  --board-arrow-alt: #c45a3b;
+  --board-arrow-edge: #132019;
+  --board-check: #c45a3b;
+  --board-coord-light: rgba(27, 49, 34, 0.58);
+  --board-coord-dark: rgba(243, 238, 226, 0.62);
+
+  --piece-light: #f6eedc;
+  --piece-light-stroke: #1b251d;
+  --piece-dark: #202a22;
+  --piece-dark-stroke: #0b100c;
+
+  --theme-bg-image: none;
+  --theme-bg-size: auto;
+  --theme-bg-repeat: repeat;
+  --theme-bg-attachment: fixed;
 }
 
 * {
@@ -32,10 +53,17 @@ html {
 
 body {
   background-color: var(--color-paper);
+  background-image: var(--theme-bg-image, none);
+  background-size: var(--theme-bg-size, auto);
+  background-repeat: var(--theme-bg-repeat, repeat);
+  background-attachment: var(--theme-bg-attachment, fixed);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease;
 }
 
 body::before {
@@ -145,8 +173,176 @@ button {
 
 .board-shadow {
   box-shadow:
-    0 1px 0 color-mix(in srgb, var(--color-card) 60%, transparent) inset,
-    0 24px 60px -30px rgba(23, 42, 30, 0.5);
+    0 1px 0 color-mix(in srgb, var(--color-card) 55%, transparent) inset,
+    0 24px 60px -30px rgba(0, 0, 0, 0.5);
+}
+
+.board-shell {
+  border: 1px solid var(--board-edge);
+  background: var(--board-frame);
+}
+
+.board-inner {
+  background: var(--board-frame);
+}
+
+.board-square-light {
+  background-color: var(--board-light);
+}
+
+.board-square-dark {
+  background-color: var(--board-dark);
+}
+
+.board-last-move {
+  background: color-mix(in srgb, var(--board-highlight) 38%, transparent);
+}
+
+.board-selected {
+  background: color-mix(in srgb, var(--board-highlight) 46%, transparent);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--color-ink) 26%, transparent);
+}
+
+.board-check {
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--board-check) 72%, transparent),
+    color-mix(in srgb, var(--board-check) 8%, transparent) 68%
+  );
+}
+
+.board-dot {
+  background: var(--board-highlight);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, transparent);
+}
+
+.board-capture {
+  border: 3px solid color-mix(in srgb, var(--board-highlight) 88%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 14%, transparent);
+}
+
+.board-coord {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--board-frame) 30%, transparent);
+}
+
+.board-arrow-core {
+  stroke: var(--board-arrow);
+  fill: var(--board-arrow);
+}
+
+.board-arrow-alt {
+  stroke: var(--board-arrow-alt);
+  fill: var(--board-arrow-alt);
+}
+
+.move-blunder {
+  color: var(--color-clay);
+}
+
+.move-mistake {
+  color: color-mix(in srgb, var(--color-clay) 78%, var(--color-ink));
+}
+
+.move-inaccuracy {
+  color: color-mix(in srgb, var(--color-clay) 52%, var(--color-ink));
+}
+
+.theme-color-input {
+  appearance: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 24%, transparent);
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.theme-color-input::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+
+.theme-color-input::-webkit-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.theme-color-input::-moz-color-swatch {
+  border: none;
+  border-radius: 5px;
+}
+
+.theme-swatch-grid {
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--color-ink) 12%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--color-ink) 12%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--color-ink) 12%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--color-ink) 12%, transparent) 75%);
+  background-size: 12px 12px;
+  background-position:
+    0 0,
+    0 6px,
+    6px -6px,
+    -6px 0;
+}
+
+html[data-font="pixel"] {
+  font-size: 17px;
+}
+
+html[data-font="pixel"] body {
+  letter-spacing: 0.012em;
+}
+
+html[data-font="pixel"] .display {
+  letter-spacing: -0.01em;
+}
+
+html[data-font="pixel"] .eyebrow {
+  letter-spacing: 0.11em;
+}
+
+html[data-font="pixel"] .board-coord {
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+html[data-font="terminal"] .display {
+  letter-spacing: -0.05em;
+}
+
+html[data-shape="sharp"] [class*="rounded-"] {
+  border-radius: 0 !important;
+}
+
+html[data-shape="sharp"] .card-surface,
+html[data-shape="sharp"] .board-shadow {
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+
+html[data-shape="sharp"] button,
+html[data-shape="sharp"] input,
+html[data-shape="sharp"] textarea {
+  border-radius: 0 !important;
+}
+
+html[data-shape="sharp"] .theme-color-input::-webkit-color-swatch {
+  border-radius: 0;
+}
+
+html[data-shape="sharp"] .theme-color-input::-moz-color-swatch {
+  border-radius: 0;
+}
+
+html[data-shape="sharp"] .chart-donut {
+  border-radius: 9999px !important;
+}
+
+html[data-font="pixel"] button[role="switch"] span {
+  background: var(--color-paper) !important;
 }
 
 .play-board {

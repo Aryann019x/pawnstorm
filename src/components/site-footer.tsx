@@ -40,6 +40,11 @@ export function SiteFooter() {
                   Your stats
                 </Link>
               </li>
+              <li>
+                <Link href="/themes" className="hover:text-clay">
+                  Theme studio
+                </Link>
+              </li>
             </ul>
           </div>
 
