@@ -352,6 +352,7 @@ button {
 .capture-dust {
   border-radius: 1px;
   clip-path: polygon(50% 0%, 100% 72%, 28% 100%, 0% 34%);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--board-highlight) 55%, transparent);
 }
 
 @keyframes capture-crush {

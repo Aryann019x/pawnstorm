@@ -99,8 +99,7 @@ function CaptureBurst({
   event: CaptureEvent;
   brutal: boolean;
 }) {
-  const dustColor =
-    event.color === "w" ? "var(--piece-light)" : "var(--piece-dark)";
+  const dustColor = "var(--color-ink)";
 
   return (
     <span
