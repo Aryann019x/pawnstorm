@@ -238,6 +238,231 @@ button {
   fill: var(--board-arrow-alt);
 }
 
+.capture-ghost {
+  z-index: 3;
+  animation: capture-crush 0.48s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+  transform-origin: 50% 75%;
+}
+
+.capture-stain {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  z-index: 1;
+  width: 78%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(88, 0, 4, 0.86) 0%,
+    rgba(144, 5, 13, 0.52) 36%,
+    rgba(80, 0, 4, 0) 72%
+  );
+  filter: blur(1.5px);
+  transform: translate(-50%, -50%);
+  animation: capture-stain 0.65s ease-out forwards;
+}
+
+.capture-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 54, 54, 0.48),
+    rgba(170, 0, 12, 0.12) 48%,
+    transparent 72%
+  );
+  animation: capture-flash 0.32s ease-out forwards;
+}
+
+.capture-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 30%, rgba(86, 0, 5, 0.12) 60%, rgba(35, 0, 2, 0.56) 100%),
+    linear-gradient(rgba(150, 4, 12, 0.06), rgba(70, 0, 4, 0.1));
+  animation: capture-vignette 0.38s ease-out forwards;
+}
+
+.capture-shockwave {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  width: 45%;
+  height: 45%;
+  border: 2px solid rgba(255, 74, 74, 0.85);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  animation: capture-shockwave 0.38s ease-out forwards;
+}
+
+.capture-slash {
+  position: absolute;
+  left: 5%;
+  top: 48%;
+  z-index: 5;
+  width: 90%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #ff4444 24%, #fff0db 52%, #8d0801 80%, transparent);
+  box-shadow: 0 0 9px rgba(220, 12, 24, 0.75);
+  transform-origin: center;
+  animation: capture-slash 0.3s ease-out forwards;
+}
+
+.capture-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 62%;
+  height: 62%;
+  border: 2px solid color-mix(in srgb, var(--board-highlight) 88%, white);
+  border-radius: 999px;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.35);
+  animation: capture-ring 0.4s ease-out forwards;
+}
+
+.capture-particle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  margin-top: calc(var(--size) / -2);
+  opacity: 0;
+  pointer-events: none;
+  animation: capture-particle 0.56s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.capture-blood {
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(120, 0, 0, 0.5);
+}
+
+.capture-dust {
+  border-radius: 1px;
+  clip-path: polygon(50% 0%, 100% 72%, 28% 100%, 0% 34%);
+}
+
+@keyframes capture-crush {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1.1) rotate(-3deg);
+    filter: brightness(1.6);
+  }
+  54% {
+    opacity: 0.9;
+    transform: scale(0.78) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.05) rotate(16deg);
+    filter: brightness(0.55) blur(1.5px);
+  }
+}
+
+@keyframes capture-particle {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.9) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.25) rotate(var(--rotation, 160deg));
+  }
+}
+
+@keyframes capture-stain {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+}
+
+@keyframes capture-flash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes capture-slash {
+  0% {
+    opacity: 0;
+    transform: rotate(-32deg) scaleX(0);
+  }
+  28% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+    transform: rotate(-32deg) scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-32deg) scaleX(1);
+  }
+}
+
+@keyframes capture-ring {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.55);
+  }
+}
+
+@keyframes capture-shockwave {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.4);
+  }
+}
+
+@keyframes capture-vignette {
+  0% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 .move-blunder {
   color: var(--color-clay);
 }

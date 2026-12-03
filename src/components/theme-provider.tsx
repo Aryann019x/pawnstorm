@@ -17,6 +17,7 @@ import {
   loadThemeState,
   saveThemeState,
   type BackgroundStyle,
+  type CaptureEffect,
   type PieceStyle,
   type ThemeColors,
   type ThemeDefinition,
@@ -34,6 +35,7 @@ interface ThemeContextValue {
   setFont: (font: ThemeFont) => void;
   setPieces: (pieces: PieceStyle) => void;
   setShape: (shape: ThemeShape) => void;
+  setCaptures: (captures: CaptureEffect) => void;
   setBackgroundType: (type: BackgroundStyle) => void;
   setBackgroundImage: (image: string | undefined) => void;
   saveCustomTheme: (name: string) => void;
@@ -52,6 +54,7 @@ const ThemeContext = createContext<ThemeContextValue>({
   setFont: () => {},
   setPieces: () => {},
   setShape: () => {},
+  setCaptures: () => {},
   setBackgroundType: () => {},
   setBackgroundImage: () => {},
   saveCustomTheme: () => {},
@@ -168,6 +171,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [editActive],
   );
 
+  const setCaptures = useCallback(
+    (captures: CaptureEffect) => {
+      editActive((theme) => ({ ...theme, captures }));
+    },
+    [editActive],
+  );
+
   const setBackgroundType = useCallback(
     (type: BackgroundStyle) => {
       editActive((theme) => ({
@@ -256,6 +266,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setFont,
       setPieces,
       setShape,
+      setCaptures,
       setBackgroundType,
       setBackgroundImage,
       saveCustomTheme,
@@ -271,6 +282,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setFont,
       setPieces,
       setShape,
+      setCaptures,
       setBackgroundType,
       setBackgroundImage,
       saveCustomTheme,

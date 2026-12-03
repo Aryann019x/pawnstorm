@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from "chess.js";
 import { ChessPiece } from "./chess-piece";
+import { useTheme } from "./theme-provider";
+import type { CaptureEvent } from "@/lib/types";
 import { cn } from "@/lib/format";
 
 interface BoardPiece {
@@ -23,6 +25,7 @@ interface ChessBoardProps {
   interactive?: boolean;
   lastMove?: { from: Square; to: Square } | null;
   arrows?: Arrow[];
+  captureEvent?: CaptureEvent | null;
   className?: string;
   showCoordinates?: boolean;
 }
@@ -61,6 +64,99 @@ function centerOf(square: Square, orientation: Color): { x: number; y: number } 
     x: orientation === "w" ? file + 0.5 : 7 - file + 0.5,
     y: orientation === "w" ? 7 - rank + 0.5 : rank + 0.5,
   };
+}
+
+const BLOOD_PARTICLES = ["#c1121f", "#8d0801", "#f04a4a", "#5a0308", "#ff6b5e"];
+
+const CLEAN_PARTICLES = [
+  { dx: -32, dy: -24, delay: 0, size: 5, rotation: 80 },
+  { dx: 29, dy: -17, delay: 20, size: 4, rotation: 180 },
+  { dx: -19, dy: 26, delay: 45, size: 6, rotation: 120 },
+  { dx: 35, dy: 25, delay: 10, size: 3, rotation: 240 },
+  { dx: -38, dy: 4, delay: 65, size: 4, rotation: 60 },
+  { dx: 12, dy: -34, delay: 35, size: 5, rotation: 200 },
+  { dx: 22, dy: 36, delay: 55, size: 3, rotation: 300 },
+  { dx: -7, dy: 35, delay: 15, size: 4, rotation: 160 },
+];
+
+const BLOOD_PARTICLES_POSITIONS = [
+  { dx: -34, dy: -22, delay: 0, size: 7 },
+  { dx: 28, dy: -28, delay: 25, size: 4 },
+  { dx: -17, dy: 30, delay: 45, size: 6 },
+  { dx: 38, dy: 23, delay: 12, size: 5 },
+  { dx: -42, dy: 5, delay: 60, size: 4 },
+  { dx: 14, dy: -38, delay: 35, size: 8 },
+  { dx: 29, dy: 38, delay: 50, size: 5 },
+  { dx: -6, dy: 39, delay: 8, size: 4 },
+  { dx: 42, dy: -4, delay: 70, size: 3 },
+  { dx: -27, dy: -40, delay: 20, size: 5 },
+];
+
+function CaptureBurst({
+  event,
+  brutal,
+}: {
+  event: CaptureEvent;
+  brutal: boolean;
+}) {
+  const dustColor =
+    event.color === "w" ? "var(--piece-light)" : "var(--piece-dark)";
+
+  return (
+    <span
+      key={event.id}
+      className="pointer-events-none absolute inset-0 z-40 overflow-visible"
+      aria-hidden="true"
+    >
+      {brutal ? (
+        <>
+          <span className="capture-stain" />
+          <span className="capture-flash" />
+          <span className="capture-shockwave" />
+          <span className="capture-slash" />
+        </>
+      ) : (
+        <span className="capture-ring" />
+      )}
+
+      <span className="capture-ghost absolute inset-[4%]">
+        <ChessPiece piece={event.piece} color={event.color} />
+      </span>
+
+      {brutal
+        ? BLOOD_PARTICLES_POSITIONS.map((particle, index) => (
+            <span
+              key={index}
+              className="capture-particle capture-blood"
+              style={
+                {
+                  "--dx": `${particle.dx}px`,
+                  "--dy": `${particle.dy}px`,
+                  "--delay": `${particle.delay}ms`,
+                  "--size": `${particle.size}px`,
+                  backgroundColor: BLOOD_PARTICLES[index % BLOOD_PARTICLES.length],
+                } as CSSProperties
+              }
+            />
+          ))
+        : CLEAN_PARTICLES.map((particle, index) => (
+            <span
+              key={index}
+              className="capture-particle capture-dust"
+              style={
+                {
+                  "--dx": `${particle.dx}px`,
+                  "--dy": `${particle.dy}px`,
+                  "--delay": `${particle.delay}ms`,
+                  "--size": `${particle.size}px`,
+                  "--rotation": `${particle.rotation}deg`,
+                  backgroundColor: dustColor,
+                } as CSSProperties
+              }
+            />
+          ))}
+    </span>
+  );
 }
 
 function BoardArrows({
@@ -143,9 +239,12 @@ export function ChessBoard({
   interactive = true,
   lastMove = null,
   arrows = [],
+  captureEvent = null,
   className,
   showCoordinates = true,
 }: ChessBoardProps) {
+  const { theme } = useTheme();
+  const boardRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<Square | null>(null);
   const [promotion, setPromotion] = useState<{
     from: Square;
@@ -205,6 +304,24 @@ export function ChessBoard({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [promotion]);
 
+  useEffect(() => {
+    if (!captureEvent || theme.captures !== "brutal") return;
+    const board = boardRef.current;
+    if (!board || typeof board.animate !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    board.animate(
+      [
+        { transform: "translate(0, 0) rotate(0deg)" },
+        { transform: "translate(-2px, 1px) rotate(-0.15deg)" },
+        { transform: "translate(2px, -1px) rotate(0.15deg)" },
+        { transform: "translate(-1px, 0) rotate(0deg)" },
+        { transform: "translate(0, 0) rotate(0deg)" },
+      ],
+      { duration: 150, easing: "ease-out" },
+    );
+  }, [captureEvent, theme.captures]);
+
   function chooseSquare(square: Square) {
     if (!interactive || !onMove) return;
 
@@ -246,6 +363,7 @@ export function ChessBoard({
 
   return (
     <div
+      ref={boardRef}
       className={cn(
         "board-shell board-shadow relative w-full rounded-[13px] p-1.5 sm:p-2",
         className,
@@ -367,6 +485,14 @@ export function ChessBoard({
                   {isCapture ? (
                     <span className="board-capture pointer-events-none absolute inset-[5%] z-10 rounded-full" />
                   ) : null}
+
+                  {captureEvent && captureEvent.square === square ? (
+                    <CaptureBurst
+                      key={captureEvent.id}
+                      event={captureEvent}
+                      brutal={theme.captures === "brutal"}
+                    />
+                  ) : null}
                 </button>
               );
             }),
@@ -374,6 +500,14 @@ export function ChessBoard({
         </div>
 
         <BoardArrows arrows={arrows} orientation={orientation} />
+
+        {captureEvent && theme.captures === "brutal" ? (
+          <span
+            key={captureEvent.id}
+            className="capture-vignette"
+            aria-hidden="true"
+          />
+        ) : null}
 
         {promotion ? (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#17231b]/60 p-4 backdrop-blur-[2px]">

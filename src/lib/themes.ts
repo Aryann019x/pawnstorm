@@ -1,6 +1,7 @@
 export type ThemeFont = "editorial" | "pixel" | "terminal" | "clean";
-export type PieceStyle = "classic" | "pixel";
+export type PieceStyle = "fantasy" | "bone" | "pixel" | "classic";
 export type ThemeShape = "soft" | "sharp";
+export type CaptureEffect = "clean" | "brutal";
 export type BackgroundStyle = "solid" | "grid" | "scanlines" | "dots" | "gradient" | "image";
 
 export interface ThemeBackground {
@@ -32,6 +33,7 @@ export interface ThemeDefinition {
   shape: ThemeShape;
   background: ThemeBackground;
   colors: ThemeColors;
+  captures?: CaptureEffect;
 }
 
 export interface ThemeState {
@@ -50,8 +52,10 @@ export const FONT_OPTIONS: { id: ThemeFont; label: string; note: string }[] = [
 ];
 
 export const PIECE_OPTIONS: { id: PieceStyle; label: string; note: string }[] = [
-  { id: "classic", label: "Pawnstorm", note: "Smooth hand-drawn silhouettes" },
+  { id: "fantasy", label: "Fantasy", note: "Detailed crowns, steel and attitude" },
   { id: "pixel", label: "8-bit", note: "Chunky pixels with a bright rim" },
+  { id: "bone", label: "Bone", note: "Blood-red pieces with a bone rim. 18+" },
+  { id: "classic", label: "Silhouettes", note: "The original flat cut-outs" },
 ];
 
 export const BACKGROUND_OPTIONS: { id: BackgroundStyle; label: string }[] = [
@@ -67,7 +71,7 @@ const PAWNSTORM: ThemeDefinition = {
   id: "pawnstorm",
   name: "Pawnstorm",
   font: "editorial",
-  pieces: "classic",
+  pieces: "fantasy",
   shape: "soft",
   background: { type: "solid" },
   colors: {
@@ -91,7 +95,7 @@ const PIXEL_GROVE: ThemeDefinition = {
   id: "pixel-grove",
   name: "Pixel Grove",
   font: "pixel",
-  pieces: "pixel",
+  pieces: "fantasy",
   shape: "sharp",
   background: { type: "grid" },
   colors: {
@@ -163,7 +167,7 @@ const NEWSPRINT: ThemeDefinition = {
   id: "newsprint",
   name: "Newsprint",
   font: "editorial",
-  pieces: "classic",
+  pieces: "fantasy",
   shape: "soft",
   background: { type: "solid" },
   colors: {
@@ -187,7 +191,7 @@ const BLUEPRINT: ThemeDefinition = {
   id: "blueprint",
   name: "Blueprint",
   font: "terminal",
-  pieces: "classic",
+  pieces: "fantasy",
   shape: "sharp",
   background: { type: "grid" },
   colors: {
@@ -207,10 +211,36 @@ const BLUEPRINT: ThemeDefinition = {
   },
 };
 
+const BLOODMOON: ThemeDefinition = {
+  id: "bloodmoon",
+  name: "Bloodmoon",
+  font: "editorial",
+  pieces: "bone",
+  shape: "sharp",
+  captures: "brutal",
+  background: { type: "gradient" },
+  colors: {
+    background: "#070203",
+    surface: "#150609",
+    ink: "#f1ddd0",
+    accent: "#c1121f",
+    secondary: "#ff5a3c",
+    highlight: "#e7c7a1",
+    boardLight: "#c9b39b",
+    boardDark: "#5b1a20",
+    boardFrame: "#1a0709",
+    pieceLight: "#f2e7cf",
+    pieceLightStroke: "#1b0d08",
+    pieceDark: "#a31726",
+    pieceDarkStroke: "#e9d4b7",
+  },
+};
+
 export const BUILT_IN_THEMES: ThemeDefinition[] = [
   PIXEL_GROVE,
   PAWNSTORM,
   ARCADE,
+  BLOODMOON,
   GAME_BOY,
   NEWSPRINT,
   BLUEPRINT,
@@ -221,6 +251,7 @@ export const DEFAULT_THEME = PIXEL_GROVE;
 export function cloneTheme(theme: ThemeDefinition): ThemeDefinition {
   return {
     ...theme,
+    captures: theme.captures ?? "clean",
     background: { ...theme.background },
     colors: { ...theme.colors },
   };
@@ -354,6 +385,7 @@ export function resolveTheme(theme: ThemeDefinition): {
       "data-font": theme.font,
       "data-shape": theme.shape,
       "data-pieces": theme.pieces,
+      "data-captures": theme.captures ?? "clean",
       "data-theme": theme.id,
     },
     vars: {

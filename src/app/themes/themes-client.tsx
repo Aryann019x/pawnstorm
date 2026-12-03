@@ -8,6 +8,8 @@ import {
   RotateCcw,
   Save,
   Shuffle,
+  Skull,
+  Sparkles,
   Trash2,
   Type,
   Upload,
@@ -77,6 +79,7 @@ export function ThemesClient() {
     setFont,
     setPieces,
     setShape,
+    setCaptures,
     setBackgroundType,
     setBackgroundImage,
     saveCustomTheme,
@@ -313,9 +316,14 @@ export function ThemesClient() {
                         />
                       ))}
                     </div>
-                    <p className="mt-2 flex items-center gap-1 text-[11px] font-semibold">
+                    <p className="mt-2 flex flex-wrap items-center gap-1 text-[11px] font-semibold">
                       {preset.name}
                       {active ? <Check className="h-3 w-3 text-pine" /> : null}
+                      {preset.captures === "brutal" ? (
+                        <span className="rounded-sm bg-clay/15 px-1 py-0.5 font-mono text-[8px] font-semibold text-clay">
+                          18+
+                        </span>
+                      ) : null}
                     </p>
                     <p className="mt-0.5 font-mono text-[9px] text-ink-soft">
                       {preset.font} · {preset.shape}
@@ -422,6 +430,58 @@ export function ThemesClient() {
           </section>
 
           <section className="card-surface rounded-2xl p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2">
+                  <Skull className="h-4 w-4 text-clay" />
+                  <h2 className="text-sm font-semibold">Capture effects</h2>
+                </div>
+                <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
+                  Every capture gets a fast crush. Choose how much mess is left
+                  behind.
+                </p>
+              </div>
+              <span className="shrink-0 rounded-full border border-clay/25 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-clay">
+                18+ toggle
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setCaptures("clean")}
+                className={cn(
+                  "rounded-xl border px-3 py-3 text-left transition-colors",
+                  (theme.captures ?? "clean") === "clean"
+                    ? "border-pine bg-pine/[0.07]"
+                    : "border-ink/15 hover:border-ink/35",
+                )}
+              >
+                <Sparkles className="h-4 w-4 text-pine" />
+                <span className="mt-2 block text-[11px] font-semibold">Shatter</span>
+                <span className="mt-0.5 block text-[9px] leading-snug text-ink-soft">
+                  Fast fragments. No blood.
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCaptures("brutal")}
+                className={cn(
+                  "rounded-xl border px-3 py-3 text-left transition-colors",
+                  theme.captures === "brutal"
+                    ? "border-clay bg-clay/[0.08]"
+                    : "border-ink/15 hover:border-ink/35",
+                )}
+              >
+                <Skull className="h-4 w-4 text-clay" />
+                <span className="mt-2 block text-[11px] font-semibold">Brutal</span>
+                <span className="mt-0.5 block text-[9px] leading-snug text-ink-soft">
+                  Blood, slashes, a short board shake. 18+.
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <section className="card-surface rounded-2xl p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold">Colours</h2>
               <span className="font-mono text-[10px] text-ink-soft">click to edit</span>
@@ -429,13 +489,20 @@ export function ThemesClient() {
 
             {(["interface", "board", "pieces"] as const).map((group) => (
               <div key={group} className="mt-4">
-                <p className="text-[10px] uppercase tracking-[0.12em] text-ink-soft">
-                  {group === "interface"
-                    ? "Interface"
-                    : group === "board"
-                      ? "Board"
-                      : "Pieces"}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-ink-soft">
+                    {group === "interface"
+                      ? "Interface"
+                      : group === "board"
+                        ? "Board"
+                        : "Pieces"}
+                  </p>
+                  {group === "pieces" ? (
+                    <span className="text-[9px] text-ink-soft">
+                      Fantasy & Bone have their own palette
+                    </span>
+                  ) : null}
+                </div>
                 <div className="mt-2 grid grid-cols-2 gap-2">
                   {COLOR_FIELDS.filter((field) => field.group === group).map((field) => (
                     <label

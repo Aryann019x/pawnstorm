@@ -47,9 +47,10 @@ import {
   sideToMove,
   uciToSquares,
 } from "@/lib/pgn";
+import { captureEventFromMove } from "@/lib/captures";
 import { loadProfile, saveReview } from "@/lib/profile";
 import { reviewGame, type ReviewResult } from "@/lib/review";
-import type { GameRecord, ParsedPly } from "@/lib/types";
+import type { CaptureEvent, GameRecord, ParsedPly } from "@/lib/types";
 import { useStockfish } from "@/lib/use-stockfish";
 
 type ImportMode = "pgn" | "fen";
@@ -357,6 +358,7 @@ export function AnalysisClient() {
   const [review, setReview] = useState<ReviewState>({ status: "idle" });
   const [copied, setCopied] = useState(false);
   const [loadedFromUrl, setLoadedFromUrl] = useState(false);
+  const [captureEvent, setCaptureEvent] = useState<CaptureEvent | null>(null);
 
   const analysisRun = useRef(0);
   const abortReview = useRef<AbortController | null>(null);
@@ -511,6 +513,16 @@ export function AnalysisClient() {
         return;
       }
       if (!move) return;
+
+      const capture = captureEventFromMove(move);
+      if (capture) {
+        setCaptureEvent(capture);
+        window.setTimeout(() => {
+          setCaptureEvent((current) =>
+            current?.id === capture.id ? null : current,
+          );
+        }, 680);
+      }
 
       const nextPly: ParsedPly = {
         san: move.san,
@@ -789,6 +801,7 @@ export function AnalysisClient() {
                 onMove={onBoardMove}
                 interactive={!reviewRunning}
                 lastMove={lastMove ? { from: lastMove.from, to: lastMove.to } : null}
+                captureEvent={captureEvent}
                 arrows={
                   arrow && !terminal
                     ? [{ from: arrow.from as Square, to: arrow.to as Square, tone: "best" }]

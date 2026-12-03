@@ -28,6 +28,24 @@ export function ChessPiece({ piece, color, className, pieceSet }: PieceProps) {
     color === "w" ? "var(--piece-light-stroke)" : "var(--piece-dark-stroke)";
   const strokeWidth = color === "w" ? 1.45 : 1.1;
 
+  if (set === "fantasy" || set === "bone") {
+    return (
+      <img
+        src={`/pieces/${set}/${color}${piece.toUpperCase()}.svg`}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className={cn("h-full w-full select-none object-contain", className)}
+        style={{
+          filter:
+            color === "w"
+              ? "drop-shadow(0 2px 1px rgba(10, 15, 11, 0.3))"
+              : "drop-shadow(0 2px 1px rgba(4, 8, 5, 0.4))",
+        }}
+      />
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 45 45"

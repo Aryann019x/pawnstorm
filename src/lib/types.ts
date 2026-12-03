@@ -68,3 +68,11 @@ export interface ParsedGame {
   plies: ParsedPly[];
   headers: Record<string, string>;
 }
+
+export interface CaptureEvent {
+  id: string;
+  square: Square;
+  to: Square;
+  piece: PieceSymbol;
+  color: Color;
+}

@@ -36,8 +36,9 @@ import {
   loadProfile,
   type NewGameInput,
 } from "@/lib/profile";
+import { captureEventFromMove } from "@/lib/captures";
 import { useStockfish } from "@/lib/use-stockfish";
-import type { Profile, Termination } from "@/lib/types";
+import type { CaptureEvent, Profile, Termination } from "@/lib/types";
 import {
   cn,
   formatClock,
@@ -152,6 +153,7 @@ export function PlayClient() {
   const [finalPgn, setFinalPgn] = useState("");
   const [copied, setCopied] = useState(false);
   const [engineWarning, setEngineWarning] = useState<string | null>(null);
+  const [captureEvent, setCaptureEvent] = useState<CaptureEvent | null>(null);
   const [revision, setRevision] = useState(0);
   const moveListRef = useRef<HTMLDivElement>(null);
 
@@ -270,6 +272,16 @@ export function PlayClient() {
 
       if (!move) return false;
 
+      const capture = captureEventFromMove(move);
+      if (capture) {
+        setCaptureEvent(capture);
+        window.setTimeout(() => {
+          setCaptureEvent((current) =>
+            current?.id === capture.id ? null : current,
+          );
+        }, 680);
+      }
+
       const config = configRef.current;
       const increment = config.timeControl.increment * 1000;
 
@@ -334,6 +346,7 @@ export function PlayClient() {
     setSavedGameId(null);
     setFinalPgn("");
     setCopied(false);
+    setCaptureEvent(null);
     setStartRating(
       config.timeControl.category === "casual"
         ? null
@@ -356,6 +369,7 @@ export function PlayClient() {
     setRatingResult(null);
     setSavedGameId(null);
     setFinalPgn("");
+    setCaptureEvent(null);
     refresh();
   }, [engine, refresh]);
 
@@ -859,6 +873,7 @@ export function PlayClient() {
               onMove={onBoardMove}
               interactive={boardInteractive}
               lastMove={lastMove}
+              captureEvent={captureEvent}
             />
           </div>
 

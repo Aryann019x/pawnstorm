@@ -2,6 +2,16 @@
 
 Notable changes to Pawnstorm. Releases are tagged in Git.
 
+## 0.3.0 — Bloodmoon
+
+- New fantasy piece artwork as the default set
+- Bone and blood recolour for the new Bloodmoon theme
+- Fast capture impact animation with a short crush, shards and a ring
+- Brutal capture option: blood, stains, slashes, particles and a 150ms board shake
+- Bloodmoon preset, marked 18+ and disabled by default
+- Capture effects can be switched between clean and brutal in the theme studio
+- Reduced-motion users skip the board shake
+
 ## 0.2.0 — Theme Forge
 
 - Theme studio with live board and interface preview

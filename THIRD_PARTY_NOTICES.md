@@ -49,6 +49,22 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
+## Fantasy chess pieces
+
+Detailed fantasy piece artwork used in the default theme and the Bloodmoon
+theme.
+
+- Author: Maurizio Monge
+- Source: https://github.com/maurimo/chess-art
+- Lichess copy: https://github.com/lichess-org/lila/tree/master/public/piece/fantasy
+- License: MIT
+- License text: `public/pieces/fantasy/LICENSE.txt`
+
+The `public/pieces/bone` set is a recoloured version of the same artwork for
+the Bloodmoon theme. Shapes are unchanged; the palette was changed to bone and
+blood red. It remains MIT licensed. See
+`public/pieces/bone/LICENSE.txt`.
+
 ## Lucide
 
 Interface icons.
