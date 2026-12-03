@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import {
+  Grenze_Gotisch,
   IBM_Plex_Mono,
   Instrument_Serif,
   Jersey_10,
@@ -46,6 +47,12 @@ const pixelify = Pixelify_Sans({
   display: "swap",
 });
 
+const grenze = Grenze_Gotisch({
+  subsets: ["latin"],
+  variable: "--font-grenze",
+  display: "swap",
+});
+
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://pawnstorm.vercel.app";
 
@@ -85,13 +92,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable} ${jersey.variable} ${pixelify.variable}`}
+      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable} ${jersey.variable} ${pixelify.variable} ${grenze.variable}`}
       suppressHydrationWarning
     >
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <ThemeProvider>
-          <div className="flex min-h-dvh flex-col">
+          <div className="ember-field" aria-hidden="true" />
+          <div className="site-frame flex min-h-dvh flex-col">
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />

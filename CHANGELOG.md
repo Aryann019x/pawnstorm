@@ -2,6 +2,17 @@
 
 Notable changes to Pawnstorm. Releases are tagged in Git.
 
+## 0.4.0 — Emberhold
+
+- New Emberhold universe theme: a forge at the edge of the world
+- Animated ember field and a warm forge backdrop
+- New Runes typeface for the theme's display type
+- All-new dwarven piece set: short, broad soldiers with beards, helms and weapons
+- Optional 3D board view for every theme: tilted board, standing pieces, deeper shadows
+- 3D stays flat on small screens for reliable taps
+- Emberhold uses brutal 18+ captures and the dwarven army by default
+- Theme studio now exposes the board dimension and the embers background
+
 ## 0.3.0 — Bloodmoon
 
 - New fantasy piece artwork as the default set

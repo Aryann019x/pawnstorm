@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  Box,
   Check,
   ImagePlus,
+  Monitor,
   Palette,
   RotateCcw,
   Save,
@@ -20,6 +22,7 @@ import { useTheme } from "@/components/theme-provider";
 import {
   BACKGROUND_OPTIONS,
   BUILT_IN_THEMES,
+  DIMENSION_OPTIONS,
   FONT_OPTIONS,
   PIECE_OPTIONS,
   fontStacks,
@@ -79,6 +82,7 @@ export function ThemesClient() {
     setFont,
     setPieces,
     setShape,
+    setDimension,
     setCaptures,
     setBackgroundType,
     setBackgroundImage,
@@ -187,7 +191,7 @@ export function ThemesClient() {
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-8">
         <div className="mx-auto w-full max-w-[600px] lg:sticky lg:top-[94px]">
-          <div className="card-surface overflow-hidden rounded-2xl">
+          <div className="card-surface rounded-2xl">
             <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
               <div className="flex items-center gap-2">
                 <Palette className="h-4 w-4 text-pine" />
@@ -196,7 +200,11 @@ export function ThemesClient() {
                 </span>
               </div>
               <span className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px]">
-                {theme.name}
+                {theme.id === "emberhold"
+                  ? "Emberhold · the forge at the edge of the world"
+                  : theme.id === "bloodmoon"
+                    ? "Bloodmoon · the old kingdom remembers"
+                    : theme.name}
               </span>
             </div>
 
@@ -213,7 +221,7 @@ export function ThemesClient() {
                 </span>
               </div>
 
-              <div className="mt-4">
+              <div className="theme-preview-board mt-4">
                 <ChessBoard
                   fen={PREVIEW_FEN}
                   orientation="w"
@@ -319,6 +327,11 @@ export function ThemesClient() {
                     <p className="mt-2 flex flex-wrap items-center gap-1 text-[11px] font-semibold">
                       {preset.name}
                       {active ? <Check className="h-3 w-3 text-pine" /> : null}
+                      {preset.dimension === "3d" ? (
+                        <span className="rounded-sm bg-pine/15 px-1 py-0.5 font-mono text-[8px] font-semibold text-pine">
+                          3D
+                        </span>
+                      ) : null}
                       {preset.captures === "brutal" ? (
                         <span className="rounded-sm bg-clay/15 px-1 py-0.5 font-mono text-[8px] font-semibold text-clay">
                           18+
@@ -427,6 +440,49 @@ export function ThemesClient() {
                 );
               })}
             </div>
+          </section>
+
+          <section className="card-surface rounded-2xl p-5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Box className="h-4 w-4 text-pine" />
+                <h2 className="text-sm font-semibold">Board view</h2>
+              </div>
+              <span className="font-mono text-[10px] text-ink-soft">
+                {theme.dimension ?? "flat"}
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              {DIMENSION_OPTIONS.map((option) => {
+                const active = (theme.dimension ?? "flat") === option.id;
+                const Icon = option.id === "3d" ? Box : Monitor;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => setDimension(option.id)}
+                    className={cn(
+                      "rounded-xl border px-3 py-3 text-left transition-colors",
+                      active
+                        ? "border-pine bg-pine/[0.07]"
+                        : "border-ink/15 hover:border-ink/35",
+                    )}
+                  >
+                    <Icon className="h-4 w-4 text-pine" />
+                    <span className="mt-2 block text-[11px] font-semibold">
+                      {option.label}
+                    </span>
+                    <span className="mt-0.5 block text-[9px] leading-snug text-ink-soft">
+                      {option.note}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-2 text-[9px] leading-relaxed text-ink-soft">
+              3D tilts the board on desktop. Small screens keep the flat board
+              for clear taps.
+            </p>
           </section>
 
           <section className="card-surface rounded-2xl p-5">
