@@ -119,7 +119,9 @@ function CaptureBurst({
       )}
 
       <span className="capture-ghost absolute inset-[4%]">
-        <ChessPiece piece={event.piece} color={event.color} />
+        <span className="piece-plane block h-full w-full">
+          <ChessPiece piece={event.piece} color={event.color} />
+        </span>
       </span>
 
       {brutal
@@ -472,8 +474,10 @@ export function ChessBoard({
                   ) : null}
 
                   {piece ? (
-                    <span className="pointer-events-none relative z-10 block h-[92%] w-[92%]">
-                      <ChessPiece piece={piece.type} color={piece.color} />
+                    <span className="piece-slot pointer-events-none relative z-10 block h-[92%] w-[92%]">
+                      <span className="piece-plane block h-full w-full">
+                        <ChessPiece piece={piece.type} color={piece.color} />
+                      </span>
                     </span>
                   ) : null}
 

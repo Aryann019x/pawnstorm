@@ -97,6 +97,37 @@ button {
   margin-inline: auto;
 }
 
+.site-frame {
+  position: relative;
+  z-index: 1;
+}
+
+.ember-field {
+  display: none;
+}
+
+html[data-background="embers"] .ember-field {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.62;
+  mix-blend-mode: screen;
+  background-image:
+    radial-gradient(circle at 14% 82%, rgba(255, 146, 48, 0.85) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 42%, rgba(255, 204, 119, 0.7) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 86% 73%, rgba(198, 55, 26, 0.75) 0 1.2px, transparent 2.2px),
+    radial-gradient(circle at 35% 18%, rgba(255, 178, 82, 0.55) 0 0.8px, transparent 1.8px);
+  background-size:
+    260px 320px,
+    370px 410px,
+    430px 520px,
+    210px 280px;
+  animation: ember-drift 22s linear infinite;
+}
+
 .display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -538,6 +569,63 @@ html[data-font="pixel"] .board-coord {
 
 html[data-font="terminal"] .display {
   letter-spacing: -0.05em;
+}
+
+html[data-font="runes"] .display {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  html[data-dimension="3d"] .board-shell {
+    margin-block: 1.4rem;
+    transform: perspective(1250px) rotateX(12deg) rotateZ(-0.6deg) scale(0.96);
+    transform-style: preserve-3d;
+  }
+
+  html[data-dimension="3d"] .board-inner {
+    overflow: visible;
+    transform-style: preserve-3d;
+  }
+
+  html[data-dimension="3d"] [role="grid"],
+  html[data-dimension="3d"] [role="gridcell"],
+  html[data-dimension="3d"] .piece-slot {
+    transform-style: preserve-3d;
+  }
+
+  html[data-dimension="3d"] .piece-plane {
+    transform: translateZ(24px) rotateX(-12deg) rotateZ(0.6deg) scale(1.08);
+    transform-origin: 50% 84%;
+    filter: drop-shadow(0 11px 5px rgba(0, 0, 0, 0.4));
+  }
+
+  html[data-dimension="3d"] .capture-ghost .piece-plane {
+    transform: translateZ(24px) rotateX(-12deg) rotateZ(0.6deg) scale(1.08);
+  }
+
+  html[data-dimension="3d"] .board-shadow {
+    box-shadow:
+      0 2px 0 color-mix(in srgb, var(--color-card) 45%, transparent) inset,
+      0 40px 48px -18px rgba(0, 0, 0, 0.62);
+  }
+}
+
+@keyframes ember-drift {
+  from {
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      18px -260px,
+      -14px -370px,
+      12px -430px,
+      -8px -280px;
+  }
 }
 
 html[data-shape="sharp"] [class*="rounded-"] {

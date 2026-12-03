@@ -1,8 +1,9 @@
-export type ThemeFont = "editorial" | "pixel" | "terminal" | "clean";
-export type PieceStyle = "fantasy" | "bone" | "pixel" | "classic";
+export type ThemeFont = "editorial" | "pixel" | "terminal" | "clean" | "runes";
+export type PieceStyle = "fantasy" | "bone" | "dwarf" | "pixel" | "classic";
 export type ThemeShape = "soft" | "sharp";
+export type Dimension = "flat" | "3d";
 export type CaptureEffect = "clean" | "brutal";
-export type BackgroundStyle = "solid" | "grid" | "scanlines" | "dots" | "gradient" | "image";
+export type BackgroundStyle = "solid" | "grid" | "scanlines" | "dots" | "gradient" | "embers" | "image";
 
 export interface ThemeBackground {
   type: BackgroundStyle;
@@ -31,6 +32,7 @@ export interface ThemeDefinition {
   font: ThemeFont;
   pieces: PieceStyle;
   shape: ThemeShape;
+  dimension?: Dimension;
   background: ThemeBackground;
   colors: ThemeColors;
   captures?: CaptureEffect;
@@ -47,15 +49,26 @@ export const RESOLVED_THEME_KEY = "pawnstorm.theme.resolved.v1";
 export const FONT_OPTIONS: { id: ThemeFont; label: string; note: string }[] = [
   { id: "editorial", label: "Editorial", note: "Serif display, clean body" },
   { id: "pixel", label: "Pixel", note: "Arcade display, soft pixel body" },
+  { id: "runes", label: "Runes", note: "Blackletter display, clean body" },
   { id: "terminal", label: "Terminal", note: "Monospaced everything" },
   { id: "clean", label: "Clean", note: "Modern sans throughout" },
 ];
 
 export const PIECE_OPTIONS: { id: PieceStyle; label: string; note: string }[] = [
   { id: "fantasy", label: "Fantasy", note: "Detailed crowns, steel and attitude" },
+  { id: "dwarf", label: "Dwarves", note: "Short, broad and heavily armed" },
   { id: "pixel", label: "8-bit", note: "Chunky pixels with a bright rim" },
   { id: "bone", label: "Bone", note: "Blood-red pieces with a bone rim. 18+" },
   { id: "classic", label: "Silhouettes", note: "The original flat cut-outs" },
+];
+
+export const DIMENSION_OPTIONS: {
+  id: Dimension;
+  label: string;
+  note: string;
+}[] = [
+  { id: "flat", label: "Flat", note: "Clean overhead board" },
+  { id: "3d", label: "3D", note: "Tilted board, standing pieces" },
 ];
 
 export const BACKGROUND_OPTIONS: { id: BackgroundStyle; label: string }[] = [
@@ -64,6 +77,7 @@ export const BACKGROUND_OPTIONS: { id: BackgroundStyle; label: string }[] = [
   { id: "scanlines", label: "Scanlines" },
   { id: "dots", label: "Dots" },
   { id: "gradient", label: "Gradient" },
+  { id: "embers", label: "Embers" },
   { id: "image", label: "Image" },
 ];
 
@@ -211,6 +225,32 @@ const BLUEPRINT: ThemeDefinition = {
   },
 };
 
+const EMBERHOLD: ThemeDefinition = {
+  id: "emberhold",
+  name: "Emberhold",
+  font: "runes",
+  pieces: "dwarf",
+  shape: "sharp",
+  dimension: "3d",
+  captures: "brutal",
+  background: { type: "embers" },
+  colors: {
+    background: "#100805",
+    surface: "#1b0f09",
+    ink: "#f6e6cf",
+    accent: "#f27a1a",
+    secondary: "#b3301f",
+    highlight: "#f4c56a",
+    boardLight: "#b98a5f",
+    boardDark: "#4d2a1c",
+    boardFrame: "#1a0c07",
+    pieceLight: "#f2ddb8",
+    pieceLightStroke: "#24130c",
+    pieceDark: "#1a0f0a",
+    pieceDarkStroke: "#c68a4f",
+  },
+};
+
 const BLOODMOON: ThemeDefinition = {
   id: "bloodmoon",
   name: "Bloodmoon",
@@ -240,6 +280,7 @@ export const BUILT_IN_THEMES: ThemeDefinition[] = [
   PIXEL_GROVE,
   PAWNSTORM,
   ARCADE,
+  EMBERHOLD,
   BLOODMOON,
   GAME_BOY,
   NEWSPRINT,
@@ -251,6 +292,7 @@ export const DEFAULT_THEME = PIXEL_GROVE;
 export function cloneTheme(theme: ThemeDefinition): ThemeDefinition {
   return {
     ...theme,
+    dimension: theme.dimension ?? "flat",
     captures: theme.captures ?? "clean",
     background: { ...theme.background },
     colors: { ...theme.colors },
@@ -267,6 +309,14 @@ export function fontStacks(font: ThemeFont): {
       body: "var(--font-pixelify), var(--font-manrope), sans-serif",
       display: "var(--font-jersey), var(--font-pixelify), sans-serif",
       mono: "var(--font-pixelify), var(--font-plex-mono), monospace",
+    };
+  }
+
+  if (font === "runes") {
+    return {
+      body: "var(--font-manrope), ui-sans-serif, sans-serif",
+      display: "var(--font-grenze), Georgia, serif",
+      mono: "var(--font-plex-mono), ui-monospace, monospace",
     };
   }
 
@@ -341,6 +391,16 @@ function backgroundImage(theme: ThemeDefinition): {
     };
   }
 
+  if (pattern === "embers") {
+    return {
+      image:
+        "radial-gradient(circle at 18% -10%, color-mix(in srgb, var(--color-clay) 36%, transparent), transparent 44%), radial-gradient(circle at 82% 108%, color-mix(in srgb, var(--color-pine) 26%, transparent), transparent 50%), linear-gradient(180deg, var(--color-paper), color-mix(in srgb, var(--color-paper) 76%, #000))",
+      size: "cover",
+      repeat: "no-repeat",
+      attachment: "fixed",
+    };
+  }
+
   if (pattern === "image" && theme.background.image) {
     const safe = theme.background.image.replaceAll('"', "%22");
     return {
@@ -385,6 +445,8 @@ export function resolveTheme(theme: ThemeDefinition): {
       "data-font": theme.font,
       "data-shape": theme.shape,
       "data-pieces": theme.pieces,
+      "data-dimension": theme.dimension ?? "flat",
+      "data-background": theme.background.type,
       "data-captures": theme.captures ?? "clean",
       "data-theme": theme.id,
     },
