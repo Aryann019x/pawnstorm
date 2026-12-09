@@ -19,8 +19,8 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/95 backdrop-blur-sm">
-      <div className="shell flex h-[74px] items-center justify-between gap-6">
+    <header className="site-header sticky top-0 z-40">
+      <div className="shell flex h-[70px] items-center justify-between gap-5">
         <Wordmark />
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -31,41 +31,33 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-semibold transition-colors",
-                  active
-                    ? "text-ink"
-                    : "text-ink-soft hover:bg-paper-deep/60 hover:text-ink",
-                )}
+                className={cn("nav-link", active && "nav-link-active")}
               >
                 {item.label}
-                {active ? (
-                  <span className="absolute inset-x-4 -bottom-[3px] h-[2px] rounded bg-clay" />
-                ) : null}
               </Link>
             );
           })}
           <Link
             href="/play"
-            className="ml-3 inline-flex items-center gap-2 rounded-full bg-pine px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-pine-dark"
+            className="pixel-btn pixel-btn-primary pixel-btn-sm ml-3"
           >
             Start a game
-            <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} />
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.6} />
           </Link>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
           <Link
             href="/play"
-            className="inline-flex items-center gap-1.5 rounded-full bg-pine px-4 py-2 text-sm font-semibold text-paper"
+            className="pixel-btn pixel-btn-primary pixel-btn-sm"
           >
             Play
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3 w-3" />
           </Link>
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15"
+            className="flex h-10 w-10 items-center justify-center border-2 border-ink/30 bg-card"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
           >
@@ -75,23 +67,21 @@ export function SiteHeader() {
       </div>
 
       {open ? (
-        <div className="border-t border-ink/10 bg-paper px-4 py-3 md:hidden">
-          <nav className="shell flex flex-col" aria-label="Mobile">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={cn(
-                  "rounded-lg px-3 py-3 text-sm font-semibold",
-                  pathname === item.href
-                    ? "bg-paper-deep/70 text-ink"
-                    : "text-ink-soft",
-                )}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="border-t-2 border-ink/15 bg-paper px-4 py-3 md:hidden">
+          <nav className="shell flex flex-col gap-1" aria-label="Mobile">
+            {NAV.map((item) => {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className={cn("nav-link py-3", active && "nav-link-active")}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
       ) : null}

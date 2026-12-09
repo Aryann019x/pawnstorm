@@ -690,9 +690,7 @@ export function AnalysisClient() {
         <div>
           <p className="eyebrow text-ink-soft">Analysis board</p>
           <h1 className="display mt-2 text-4xl leading-[0.98] tracking-[-0.035em] sm:text-5xl">
-            See what was
-            <span className="italic text-pine"> really </span>
-            there.
+            See what was <span className="text-pine">really</span> there.
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-soft">
             Paste a game or a position, step through every move, and let
