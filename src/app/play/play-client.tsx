@@ -540,7 +540,7 @@ export function PlayClient() {
             <h1 className="display mt-3 text-[clamp(2.8rem,5vw,4.4rem)] leading-[0.95] tracking-[-0.04em]">
               Pick a side.
               <br />
-              <span className="italic text-pine">Pick a fight.</span>
+              <span className="text-pine">Pick a fight.</span>
             </h1>
           </div>
           <div className="flex items-center gap-3 text-xs text-ink-soft">

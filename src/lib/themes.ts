@@ -1,7 +1,6 @@
 export type ThemeFont = "editorial" | "pixel" | "terminal" | "clean" | "runes";
 export type PieceStyle = "fantasy" | "bone" | "dwarf" | "pixel" | "classic";
 export type ThemeShape = "soft" | "sharp";
-export type Dimension = "flat" | "3d";
 export type CaptureEffect = "clean" | "brutal";
 export type BackgroundStyle = "solid" | "grid" | "scanlines" | "dots" | "gradient" | "embers" | "image";
 
@@ -32,7 +31,6 @@ export interface ThemeDefinition {
   font: ThemeFont;
   pieces: PieceStyle;
   shape: ThemeShape;
-  dimension?: Dimension;
   background: ThemeBackground;
   colors: ThemeColors;
   captures?: CaptureEffect;
@@ -48,7 +46,7 @@ export const RESOLVED_THEME_KEY = "pawnstorm.theme.resolved.v1";
 
 export const FONT_OPTIONS: { id: ThemeFont; label: string; note: string }[] = [
   { id: "editorial", label: "Editorial", note: "Serif display, clean body" },
-  { id: "pixel", label: "Pixel", note: "Arcade display, soft pixel body" },
+  { id: "pixel", label: "Pixel", note: "Hard 8-bit type, arcade chrome" },
   { id: "runes", label: "Runes", note: "Blackletter display, clean body" },
   { id: "terminal", label: "Terminal", note: "Monospaced everything" },
   { id: "clean", label: "Clean", note: "Modern sans throughout" },
@@ -60,15 +58,6 @@ export const PIECE_OPTIONS: { id: PieceStyle; label: string; note: string }[] = 
   { id: "pixel", label: "8-bit", note: "Chunky pixels with a bright rim" },
   { id: "bone", label: "Bone", note: "Blood-red pieces with a bone rim. 18+" },
   { id: "classic", label: "Silhouettes", note: "The original flat cut-outs" },
-];
-
-export const DIMENSION_OPTIONS: {
-  id: Dimension;
-  label: string;
-  note: string;
-}[] = [
-  { id: "flat", label: "Flat", note: "Clean overhead board" },
-  { id: "3d", label: "3D", note: "Tilted board, standing pieces" },
 ];
 
 export const BACKGROUND_OPTIONS: { id: BackgroundStyle; label: string }[] = [
@@ -231,7 +220,6 @@ const EMBERHOLD: ThemeDefinition = {
   font: "runes",
   pieces: "dwarf",
   shape: "sharp",
-  dimension: "3d",
   captures: "brutal",
   background: { type: "embers" },
   colors: {
@@ -292,7 +280,6 @@ export const DEFAULT_THEME = PIXEL_GROVE;
 export function cloneTheme(theme: ThemeDefinition): ThemeDefinition {
   return {
     ...theme,
-    dimension: theme.dimension ?? "flat",
     captures: theme.captures ?? "clean",
     background: { ...theme.background },
     colors: { ...theme.colors },
@@ -306,9 +293,9 @@ export function fontStacks(font: ThemeFont): {
 } {
   if (font === "pixel") {
     return {
-      body: "var(--font-pixelify), var(--font-manrope), sans-serif",
-      display: "var(--font-jersey), var(--font-pixelify), sans-serif",
-      mono: "var(--font-pixelify), var(--font-plex-mono), monospace",
+      body: "var(--font-silkscreen), var(--font-manrope), sans-serif",
+      display: "var(--font-silkscreen), var(--font-press-start), sans-serif",
+      mono: "var(--font-plex-mono), ui-monospace, monospace",
     };
   }
 
@@ -445,7 +432,6 @@ export function resolveTheme(theme: ThemeDefinition): {
       "data-font": theme.font,
       "data-shape": theme.shape,
       "data-pieces": theme.pieces,
-      "data-dimension": theme.dimension ?? "flat",
       "data-background": theme.background.type,
       "data-captures": theme.captures ?? "clean",
       "data-theme": theme.id,

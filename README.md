@@ -23,7 +23,7 @@ Live site: **https://pawnstorm-five.vercel.app**
 - Rating charts and a complete game history
 - Theme studio with retro presets, detailed fantasy pieces, dwarven armies,
   custom fonts, board colours, and background images
-- Optional 3D board view with standing pieces and a tilted perspective
+- Hard-edged pixel interface: block type, chunky borders, no glassy card soup
 - Fast capture impacts: a shatter by default, a brutal 18+ option with blood
   and a short board shake
 - PGN and JSON export
@@ -37,12 +37,13 @@ Pixel Grove is the house default. Pawnstorm, Arcade, Emberhold, Bloodmoon,
 Game Boy, Newsprint, and Blueprint are one click away. You can also build your
 own theme with custom colours, typefaces, pieces, and background images.
 
-Emberhold is the fantasy universe: animated embers, runic display type, a
-dwarven army, and a 3D board. The 3D view is available on any theme and stays
-flat on small screens. Bloodmoon is the mature preset: bone-and-blood pieces,
-18+ brutal captures, stylised blood, and a quick impact shake. The default
-themes keep captures clean. No account or age verification is needed to use
-the app, but the mature themes are marked clearly in the studio.
+Emberhold is the fantasy universe: animated embers, runic display type, and a
+dwarven army. The board itself stays flat everywhere: one clean grid, no tilt,
+no camera tricks, nothing between you and the position. Bloodmoon is the mature
+preset: bone-and-blood pieces, 18+ brutal captures, stylised blood, and a quick
+impact shake. The default themes keep captures clean. No account or age
+verification is needed to use the app, but the mature themes are marked clearly
+in the studio.
 
 ![Emberhold theme](docs/emberhold.jpg)
 

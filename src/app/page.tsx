@@ -67,16 +67,16 @@ export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden">
-        <div className="shell grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-24 lg:pt-20">
+        <div className="shell grid items-start gap-14 pb-16 pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10 lg:pb-24 lg:pt-16">
           <div className="relative z-10">
-            <p className="rise inline-flex items-center gap-2 rounded-full border border-ink/20 bg-card/60 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-clay" />
+            <p className="rise pixel-chip">
+              <span className="h-2 w-2 bg-clay" />
               Free, not freemium
             </p>
 
-            <h1 className="display rise mt-7 text-[clamp(3.5rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.045em]">
+            <h1 className="display pixel-hero-title rise mt-7 text-[clamp(3.5rem,7vw,6.2rem)] leading-[0.92] tracking-[-0.045em]">
               The whole game.
-              <span className="block italic text-pine">Not a demo.</span>
+              <span className="block text-pine">Not a demo.</span>
             </h1>
 
             <p className="rise-late mt-7 max-w-[540px] text-[1.05rem] leading-relaxed text-ink-soft sm:text-lg">
@@ -86,35 +86,27 @@ export default function HomePage() {
             </p>
 
             <div className="rise-late mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/play"
-                className="group inline-flex items-center gap-2.5 rounded-full bg-pine px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-pine-dark"
-              >
+              <Link href="/play" className="pixel-btn pixel-btn-primary group">
                 Play a game
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </Link>
-              <Link
-                href="/analysis"
-                className="inline-flex items-center gap-2.5 rounded-full border border-ink/25 bg-card/40 px-6 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-ink/45 hover:bg-card"
-              >
+              <Link href="/analysis" className="pixel-btn pixel-btn-ghost">
                 Analyse a position
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="rise-late mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-ink-soft">
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-pine" strokeWidth={2.5} />
-                No sign-up
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-pine" strokeWidth={2.5} />
-                Stockfish in your browser
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-pine" strokeWidth={2.5} />
-                Open source
-              </span>
+            <div className="rise-late mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[13px] text-ink-soft">
+              {["No sign-up", "Stockfish in your browser", "Open source"].map(
+                (item) => (
+                  <span key={item} className="inline-flex items-center gap-2">
+                    <span className="flex h-4 w-4 items-center justify-center border border-pine/50 bg-pine/10 text-pine">
+                      <Check className="h-2.5 w-2.5" strokeWidth={3} />
+                    </span>
+                    {item}
+                  </span>
+                ),
+              )}
             </div>
           </div>
 
@@ -125,8 +117,8 @@ export default function HomePage() {
             </div>
 
             <div className="mb-3 flex items-center justify-between gap-3 px-1">
-              <span className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-card px-3 py-1.5 text-[10px] font-semibold shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-pine" />
+              <span className="pixel-chip">
+                <span className="h-2 w-2 bg-pine" />
                 Stockfish inside
               </span>
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
@@ -144,24 +136,22 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="mt-4 rounded-xl border border-ink/20 bg-card p-4 shadow-[0_18px_40px_-32px_rgba(24,34,27,0.6)]">
+            <div className="pixel-panel mt-4 p-4">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-soft">
-                    The finish
-                  </p>
-                  <p className="mt-1.5 font-mono text-[12px] font-medium leading-relaxed sm:text-[13px]">
+                  <p className="eyebrow text-ink-soft">The finish</p>
+                  <p className="mt-2 font-mono text-[12px] font-medium leading-relaxed sm:text-[13px]">
                     5. Nxe5! Bxd1 6. Bxf7+ Ke7 7. Nd5#
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-lime px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--color-lime-ink)]">
+                <span className="shrink-0 border border-ink/40 bg-lime px-2 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-[color:var(--color-lime-ink)]">
                   Mate in 2
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-ink-soft">
+              <p className="mt-2.5 text-xs leading-relaxed text-ink-soft">
                 The bishop takes the queen. It doesn&apos;t save Black.
               </p>
-              <div className="mt-3 flex items-center justify-between border-t border-ink/10 pt-2.5 font-mono text-[9px] uppercase tracking-[0.14em] text-ink-soft">
+              <div className="pixel-rule mt-3 flex items-center justify-between pt-2.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-soft">
                 <span>Légal–Saint Brie · Paris, 1750</span>
                 <span>A queen sacrifice</span>
               </div>
@@ -170,22 +160,15 @@ export default function HomePage() {
         </div>
 
         <div className="shell">
-          <div className="grid gap-5 border-y border-ink/15 py-6 sm:grid-cols-3 sm:gap-0">
+          <div className="grid gap-3 py-6 sm:grid-cols-3">
             {[
               ["Six", "engine levels, one open source engine"],
               ["Three", "rated time controls with real Elo"],
               ["Zero", "ads, paywalls, or accounts"],
-            ].map(([stat, label], index) => (
-              <div
-                key={stat}
-                className={
-                  index > 0
-                    ? "sm:border-l sm:border-ink/15 sm:pl-8"
-                    : "sm:pr-8"
-                }
-              >
-                <p className="display text-3xl leading-none">{stat}</p>
-                <p className="mt-1.5 text-xs leading-relaxed text-ink-soft">
+            ].map(([stat, label]) => (
+              <div key={stat} className="pixel-panel pixel-panel-quiet p-5">
+                <p className="pixel-stat-number">{stat}</p>
+                <p className="mt-2 text-xs leading-relaxed text-ink-soft">
                   {label}
                 </p>
               </div>
@@ -214,31 +197,26 @@ export default function HomePage() {
           {FEATURES.map((feature) => (
             <article
               key={feature.number}
-              className="card-surface group rounded-2xl p-6 transition-colors hover:border-ink/30 sm:p-7"
+              className="pixel-panel pixel-card group p-6 sm:p-7"
             >
               <div className="flex items-start justify-between">
-                <span className="font-mono text-[11px] tracking-[0.14em] text-ink-soft">
+                <span className="border border-ink/20 bg-paper-deep/50 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-ink-soft">
                   {feature.number}
                 </span>
-                <span
-                  className="flex h-12 w-12 items-center justify-center rounded-xl p-2.5"
-                  style={{ backgroundColor: "var(--board-light)" }}
-                >
+                <span className="pixel-icon-box h-12 w-12 p-2.5">
                   <ChessPiece piece={feature.piece} color="b" />
                 </span>
               </div>
-              <h3 className="mt-8 text-xl font-semibold tracking-[-0.015em]">
-                {feature.title}
-              </h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
+              <h3 className="display mt-8 text-xl">{feature.title}</h3>
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ink-soft">
                 {feature.copy}
               </p>
               <Link
                 href={feature.href}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-pine transition-colors hover:text-clay"
+                className="mt-6 inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-pine transition-colors hover:text-clay"
               >
                 {feature.link}
-                <CornerDownRight className="h-4 w-4" />
+                <CornerDownRight className="h-3.5 w-3.5" />
               </Link>
             </article>
           ))}
@@ -246,7 +224,7 @@ export default function HomePage() {
 
         <Link
           href="/themes"
-          className="card-surface group mt-4 grid gap-6 rounded-2xl p-6 transition-colors hover:border-ink/30 md:grid-cols-[0.8fr_1.2fr] md:items-center sm:p-7"
+          className="pixel-panel pixel-card group mt-4 grid gap-6 p-6 md:grid-cols-[0.8fr_1.2fr] md:items-center sm:p-7"
         >
           <div className="grid grid-cols-3 gap-2">
             {[
@@ -256,7 +234,7 @@ export default function HomePage() {
             ].map((palette, index) => (
               <div
                 key={palette[0]}
-                className="overflow-hidden rounded-lg border border-ink/15"
+                className="overflow-hidden border-2 border-ink/30"
               >
                 <div className="grid grid-cols-2 grid-rows-2">
                   {palette.map((color) => (
@@ -267,7 +245,7 @@ export default function HomePage() {
                     />
                   ))}
                 </div>
-                <p className="border-t border-ink/10 px-2 py-1.5 font-mono text-[9px] uppercase tracking-[0.1em] text-ink-soft">
+                <p className="border-t-2 border-ink/20 bg-card px-2 py-1.5 font-mono text-[8px] uppercase leading-tight tracking-[0.05em] text-ink-soft">
                   {index === 0 ? "Pixel Grove" : index === 1 ? "Arcade" : "Pawnstorm"}
                 </p>
               </div>
@@ -275,24 +253,22 @@ export default function HomePage() {
           </div>
           <div>
             <p className="eyebrow text-ink-soft">05 / the paint shop</p>
-            <h3 className="mt-2 text-xl font-semibold tracking-[-0.015em]">
-              Paint it however you like.
-            </h3>
+            <h3 className="display mt-2 text-xl">Paint it however you like.</h3>
             <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-soft">
               Pixel pieces, CRT palettes, serif or 8-bit type, custom boards, and
               your own background. Pixel Grove is the house default. Nothing is
               behind a paywall.
             </p>
-            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-pine transition-colors group-hover:text-clay">
+            <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-pine transition-colors group-hover:text-clay">
               Open the theme studio
-              <CornerDownRight className="h-4 w-4" />
+              <CornerDownRight className="h-3.5 w-3.5" />
             </span>
           </div>
         </Link>
       </section>
 
       <section className="shell pt-20 sm:pt-28">
-        <div className="overflow-hidden rounded-[1.75rem] bg-pine text-paper">
+        <div className="pixel-panel pixel-panel-pine overflow-hidden">
           <div className="grid lg:grid-cols-[1.02fr_0.98fr]">
             <div className="p-7 sm:p-10 lg:p-14">
               <p className="eyebrow text-lime/90">Analysis, uncapped</p>
@@ -315,8 +291,8 @@ export default function HomePage() {
                   "Your games never leave your device",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-lime text-[color:var(--color-lime-ink)]">
-                      <Check className="h-3 w-3" strokeWidth={3} />
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center border border-lime bg-lime text-[color:var(--color-lime-ink)]">
+                      <Check className="h-2.5 w-2.5" strokeWidth={3} />
                     </span>
                     <span className="text-paper/85">{item}</span>
                   </li>
@@ -325,7 +301,7 @@ export default function HomePage() {
 
               <Link
                 href="/analysis"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-semibold text-[color:var(--color-lime-ink)] transition-opacity hover:opacity-90"
+                className="pixel-btn pixel-btn-lime mt-8"
               >
                 Try the analysis board
                 <ArrowUpRight className="h-4 w-4" />
@@ -333,13 +309,13 @@ export default function HomePage() {
             </div>
 
             <div className="relative flex items-center p-5 sm:p-8 lg:p-10">
-              <div className="w-full rotate-[-0.6deg] rounded-xl border border-ink/20 bg-paper p-5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] sm:p-6">
+              <div className="w-full rotate-[-0.4deg] border-2 border-ink/40 bg-paper p-5 text-ink shadow-[6px_6px_0_rgba(0,0,0,0.18)] sm:p-6">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-pine" />
                     <span className="text-sm font-semibold">Engine analysis</span>
                   </div>
-                  <span className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px] text-ink-soft">
+                  <span className="border border-ink/25 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-ink-soft">
                     depth 22
                   </span>
                 </div>
@@ -351,11 +327,11 @@ export default function HomePage() {
                     <span>Black</span>
                   </div>
                   <div
-                    className="mt-2 h-2 overflow-hidden rounded-full"
+                    className="mt-2 h-2 overflow-hidden border border-ink/30"
                     style={{ backgroundColor: "var(--board-frame)" }}
                   >
                     <div
-                      className="h-full w-[66%] rounded-full"
+                      className="h-full w-[66%]"
                       style={{ backgroundColor: "var(--piece-light)" }}
                     />
                   </div>
@@ -371,16 +347,16 @@ export default function HomePage() {
                       key={rank}
                       className={
                         index === 0
-                          ? "rounded-lg border border-pine/25 bg-pine/[0.07] px-3 py-2.5"
-                          : "rounded-lg px-3 py-2.5"
+                          ? "border border-pine/30 bg-pine/[0.07] px-3 py-2.5"
+                          : "border border-transparent px-3 py-2.5"
                       }
                     >
                       <div className="flex items-start gap-3">
                         <span
                           className={
                             index === 0
-                              ? "flex h-5 w-5 shrink-0 items-center justify-center rounded bg-pine font-mono text-[10px] text-paper"
-                              : "flex h-5 w-5 shrink-0 items-center justify-center rounded bg-paper-deep font-mono text-[10px] text-ink-soft"
+                              ? "flex h-5 w-5 shrink-0 items-center justify-center bg-pine font-mono text-[10px] text-paper"
+                              : "flex h-5 w-5 shrink-0 items-center justify-center border border-ink/20 bg-paper-deep font-mono text-[10px] text-ink-soft"
                           }
                         >
                           {rank}
@@ -411,18 +387,18 @@ export default function HomePage() {
 
       <section className="shell grid items-center gap-10 pt-20 sm:pt-28 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
         <div className="order-2 lg:order-1">
-          <div className="card-surface rounded-2xl p-5 sm:p-7">
+          <div className="pixel-panel p-5 sm:p-7">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-medium text-ink-soft">Your rapid rating</p>
-                <div className="mt-1 flex items-end gap-2.5">
-                  <p className="display text-5xl leading-none">1,184</p>
-                  <span className="mb-1 rounded-full bg-pine/10 px-2 py-1 font-mono text-[10px] font-semibold text-pine">
+                <div className="mt-2 flex items-end gap-2.5">
+                  <p className="pixel-stat-number">1,184</p>
+                  <span className="mb-1 border border-pine/40 bg-pine/10 px-1.5 py-1 font-mono text-[9px] font-bold text-pine">
                     +16
                   </span>
                 </div>
               </div>
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-paper-deep">
+              <span className="pixel-icon-box h-11 w-11">
                 <BarChart3 className="h-5 w-5 text-pine" />
               </span>
             </div>
@@ -433,8 +409,8 @@ export default function HomePage() {
                   key={tab}
                   className={
                     tab === "Rapid"
-                      ? "rounded-full bg-ink px-3 py-1.5 text-[11px] font-semibold text-paper"
-                      : "rounded-full px-3 py-1.5 text-[11px] font-medium text-ink-soft"
+                      ? "border-2 border-ink bg-ink px-3 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.06em] text-paper"
+                      : "border border-ink/20 px-3 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.06em] text-ink-soft"
                   }
                 >
                   {tab}
@@ -442,7 +418,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-xl border border-ink/10 bg-paper p-4">
+            <div className="mt-6 overflow-hidden border-2 border-ink/15 bg-paper p-4">
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-ink-soft">
                 <span>Last 12 rated games</span>
                 <span>60% wins</span>
@@ -491,7 +467,7 @@ export default function HomePage() {
                   </g>
                 ))}
               </svg>
-              <div className="mt-2 grid grid-cols-3 divide-x divide-ink/10 text-center">
+              <div className="mt-3 grid grid-cols-3 divide-x-2 divide-ink/10 border-t-2 border-ink/10 pt-2.5 text-center">
                 {[
                   ["18", "wins"],
                   ["7", "draws"],
@@ -519,7 +495,7 @@ export default function HomePage() {
             K-factor. Beat someone above you and the number moves more. Lose to
             someone below you and it stings. That is the point.
           </p>
-          <div className="mt-7 space-y-4 border-t border-ink/15 pt-6">
+          <div className="pixel-rule mt-7 space-y-4 pt-6">
             {[
               [
                 "Separate pools",
@@ -535,7 +511,7 @@ export default function HomePage() {
               ],
             ].map(([title, copy]) => (
               <div key={title} className="flex gap-3.5">
-                <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-clay" />
+                <span className="mt-1.5 h-2 w-2 shrink-0 bg-clay" />
                 <div>
                   <p className="text-sm font-semibold">{title}</p>
                   <p className="mt-0.5 text-sm leading-relaxed text-ink-soft">
@@ -549,7 +525,7 @@ export default function HomePage() {
       </section>
 
       <section id="why-free" className="shell pt-20 sm:pt-28">
-        <div className="grid gap-8 border-t border-ink/15 pt-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+        <div className="pixel-rule grid gap-8 pt-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
             <p className="eyebrow text-ink-soft">The honest bit</p>
             <h2 className="display mt-3 text-4xl leading-[1.02] tracking-[-0.03em] sm:text-5xl">
@@ -594,13 +570,13 @@ export default function HomePage() {
       </section>
 
       <section className="shell pt-20 sm:pt-28">
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-ink px-6 py-12 text-paper sm:px-10 sm:py-16 lg:px-14">
+        <div className="pixel-panel pixel-panel-ink relative overflow-hidden px-6 py-12 sm:px-10 sm:py-16 lg:px-14">
           <div className="pointer-events-none absolute -bottom-16 -right-4 hidden h-[300px] w-[300px] rotate-[-8deg] opacity-[0.09] sm:block">
             <ChessPiece piece="k" color="w" />
           </div>
           <div className="relative z-10 max-w-2xl">
             <p className="eyebrow text-lime/80">No caveats</p>
-            <h2 className="display mt-4 text-[clamp(2.8rem,5vw,4.6rem)] leading-[0.96] tracking-[-0.04em]">
+            <h2 className="display pixel-cta-title mt-4 text-[clamp(2.8rem,5vw,4.6rem)] leading-[0.96] tracking-[-0.04em]">
               Your move.
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-paper/65 sm:text-base">
@@ -608,17 +584,11 @@ export default function HomePage() {
               trial timer quietly running in the background.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/play"
-                className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-[color:var(--color-lime-ink)] transition-opacity hover:opacity-90"
-              >
+              <Link href="/play" className="pixel-btn pixel-btn-lime">
                 Start a game
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link
-                href="/stats"
-                className="inline-flex items-center gap-2 rounded-full border border-paper/25 px-6 py-3.5 text-sm font-semibold text-paper transition-colors hover:border-paper/50 hover:bg-paper/5"
-              >
+              <Link href="/stats" className="pixel-btn pixel-btn-ghost">
                 Check your rating
               </Link>
             </div>

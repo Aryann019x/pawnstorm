@@ -4,20 +4,20 @@ import { PawnMark } from "./brand";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-ink/10">
+    <footer className="site-footer mt-24">
       <div className="shell py-12">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2.5">
               <PawnMark />
-              <span className="display text-2xl leading-none">pawnstorm</span>
+              <span className="wordmark-text">pawnstorm</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
               A chess app with nothing to sell you. Play, analyse, and keep
               your rating, all in the browser.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-ink/15 px-3 py-1.5 text-xs font-medium text-ink-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-pine" />
+            <p className="pixel-chip mt-5">
+              <span className="h-2 w-2 bg-pine" />
               Free forever. No account.
             </p>
           </div>
@@ -86,7 +86,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="rule mt-10 flex flex-col gap-3 pt-5 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
+        <div className="pixel-rule mt-10 flex flex-col gap-3 pt-5 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Pawnstorm. Built by a chess player, not a company.</p>
           <p className="font-mono">1.e4 e5 2.Nf3 Nc6 3.Bb5</p>
         </div>

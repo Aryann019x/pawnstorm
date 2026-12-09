@@ -2,6 +2,16 @@
 
 Notable changes to Pawnstorm. Releases are tagged in Git.
 
+## 0.5.0 — Hard Pixels
+
+- Retired the 3D board toggle: one flat board, every screen, no exceptions
+- Removed the Three.js experiment and the old CSS tilt with it
+- New interface skin: hard 2px borders, offset shadows, square chrome, inverted nav
+- Pixel themes now use Press Start 2P for display type and Silkscreen for interface text
+- Retired Jersey 10 and Pixelify Sans
+- Rebuilt the homepage, header, footer, play, analysis, stats, theme studio, and 404 on one grid
+- Dropped the 3D runtime, so the app loads lighter than it did in 0.4.0
+
 ## 0.4.0 — Emberhold
 
 - New Emberhold universe theme: a forge at the edge of the world

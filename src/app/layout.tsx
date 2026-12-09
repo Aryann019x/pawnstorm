@@ -3,9 +3,9 @@ import {
   Grenze_Gotisch,
   IBM_Plex_Mono,
   Instrument_Serif,
-  Jersey_10,
   Manrope,
-  Pixelify_Sans,
+  Press_Start_2P,
+  Silkscreen,
 } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
@@ -34,16 +34,17 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const jersey = Jersey_10({
+const pressStart = Press_Start_2P({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-jersey",
+  variable: "--font-press-start",
   display: "swap",
 });
 
-const pixelify = Pixelify_Sans({
+const silkscreen = Silkscreen({
   subsets: ["latin"],
-  variable: "--font-pixelify",
+  weight: ["400", "700"],
+  variable: "--font-silkscreen",
   display: "swap",
 });
 
@@ -92,7 +93,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable} ${jersey.variable} ${pixelify.variable} ${grenze.variable}`}
+      className={`${manrope.variable} ${instrument.variable} ${plexMono.variable} ${pressStart.variable} ${silkscreen.variable} ${grenze.variable}`}
       suppressHydrationWarning
     >
       <body>

@@ -6,16 +6,17 @@ export function PawnMark({ className }: { className?: string }) {
     <svg
       viewBox="0 0 32 32"
       aria-hidden="true"
+      shapeRendering="crispEdges"
       className={cn("h-8 w-8", className)}
     >
-      <rect width="32" height="32" rx="9" fill="#224a37" />
-      <circle cx="16" cy="9.4" r="3.4" fill="#ede4d0" />
-      <path
-        d="M13.1 14.1h5.8c-.5 2.3-.1 4.4 1.1 6.3l1.5 2.5H10.5l1.5-2.5c1.2-1.9 1.6-4 1.1-6.3Z"
-        fill="#ede4d0"
-      />
-      <rect x="9.4" y="24" width="13.2" height="2.7" rx="1.35" fill="#ede4d0" />
-      <circle cx="24.9" cy="8.1" r="1.7" fill="#deeba0" />
+      <rect width="32" height="32" fill="#224a37" />
+      <rect x="24" y="4" width="4" height="4" fill="#deeba0" />
+      <rect x="12" y="3" width="8" height="9" fill="#ede4d0" />
+      <rect x="12" y="13" width="8" height="2" fill="#ede4d0" />
+      <rect x="8" y="15" width="16" height="7" fill="#ede4d0" />
+      <rect x="4" y="22" width="24" height="6" fill="#ede4d0" />
+      <rect x="16" y="6" width="2" height="2" fill="#224a37" />
+      <rect x="4" y="28" width="24" height="1" fill="#163225" />
     </svg>
   );
 }
@@ -25,15 +26,13 @@ export function Wordmark({ className }: { className?: string }) {
     <Link
       href="/"
       className={cn(
-        "group inline-flex items-center gap-2.5 rounded-sm text-ink",
+        "group inline-flex items-center gap-2.5 text-ink",
         className,
       )}
       aria-label="Pawnstorm home"
     >
-      <PawnMark className="transition-transform duration-300 group-hover:-rotate-6" />
-      <span className="display pt-1 text-[1.7rem] leading-none tracking-[-0.04em]">
-        pawnstorm
-      </span>
+      <PawnMark className="transition-transform duration-200 group-hover:-translate-y-0.5" />
+      <span className="wordmark-text pt-1">pawnstorm</span>
     </Link>
   );
 }
