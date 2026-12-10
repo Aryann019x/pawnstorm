@@ -430,6 +430,12 @@ html[data-font="pixel"] .pixel-stat-number {
   background-color: var(--board-dark);
 }
 
+.board-square:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--board-highlight);
+  outline-offset: -3px;
+}
+
 .board-last-move {
   background: color-mix(in srgb, var(--board-highlight) 38%, transparent);
 }

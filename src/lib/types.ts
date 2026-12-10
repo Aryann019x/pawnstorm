@@ -1,6 +1,6 @@
 import type { Color, PieceSymbol, Square } from "chess.js";
 
-export type GameMode = "ai" | "local";
+export type GameMode = "ai" | "local" | "online";
 export type RatedCategory = "bullet" | "blitz" | "rapid";
 export type GameCategory = RatedCategory | "casual";
 export type GameResult = "win" | "loss" | "draw";

@@ -13,12 +13,8 @@ export function SiteFooter() {
               <span className="wordmark-text">pawnstorm</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-              A chess app with nothing to sell you. Play, analyse, and keep
-              your rating, all in the browser.
-            </p>
-            <p className="pixel-chip mt-5">
-              <span className="h-2 w-2 bg-pine" />
-              Free forever. No account.
+              Free, open-source chess. Your games and ratings are stored in
+              this browser.
             </p>
           </div>
 
@@ -87,8 +83,7 @@ export function SiteFooter() {
         </div>
 
         <div className="pixel-rule mt-10 flex flex-col gap-3 pt-5 text-xs text-ink-soft sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Pawnstorm. Built by a chess player, not a company.</p>
-          <p className="font-mono">1.e4 e5 2.Nf3 Nc6 3.Bb5</p>
+          <p>© {new Date().getFullYear()} Pawnstorm</p>
         </div>
       </div>
     </footer>

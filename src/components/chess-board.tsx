@@ -32,6 +32,9 @@ interface ChessBoardProps {
 
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"] as const;
 const RANKS = [8, 7, 6, 5, 4, 3, 2, 1] as const;
+const PIECE_NAMES: Record<PieceSymbol, string> = {
+  p: "pawn", n: "knight", b: "bishop", r: "rook", q: "queen", k: "king",
+};
 
 function parseBoard(fen: string): Map<Square, BoardPiece> {
   const pieces = new Map<Square, BoardPiece>();
@@ -246,6 +249,9 @@ export function ChessBoard({
 }: ChessBoardProps) {
   const { theme } = useTheme();
   const boardRef = useRef<HTMLDivElement>(null);
+  const promotionRef = useRef<HTMLDivElement>(null);
+  const dragSource = useRef<Square | null>(null);
+  const [focusSquare, setFocusSquare] = useState<Square>("e2");
   const [selected, setSelected] = useState<Square | null>(null);
   const [promotion, setPromotion] = useState<{
     from: Square;
@@ -294,15 +300,16 @@ export function ChessBoard({
   useEffect(() => {
     setSelected(null);
     setPromotion(null);
+    dragSource.current = null;
   }, [fen]);
 
   useEffect(() => {
     if (!promotion) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPromotion(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    const returnFocus = boardRef.current?.querySelector<HTMLButtonElement>(
+      `[data-square="${promotion.to}"]`,
+    );
+    promotionRef.current?.querySelector("button")?.focus({ preventScroll: true });
+    return () => returnFocus?.focus({ preventScroll: true });
   }, [promotion]);
 
   useEffect(() => {
@@ -362,6 +369,12 @@ export function ChessBoard({
 
   const rows = orientation === "w" ? RANKS : [...RANKS].reverse();
 
+  function focusBoardSquare(square: Square) {
+    boardRef.current?.querySelector<HTMLButtonElement>(
+      `[data-square="${square}"]`,
+    )?.focus({ preventScroll: true });
+  }
+
   return (
     <div
       ref={boardRef}
@@ -372,12 +385,12 @@ export function ChessBoard({
     >
       <div className="board-inner relative aspect-square w-full overflow-hidden rounded-[7px]">
         <div
-          role="grid"
+          role="group"
           aria-label="Chess board"
           className="grid h-full w-full grid-cols-8 grid-rows-8"
         >
           {rows.map((rank) =>
-            FILES.map((file, fileIndex) => {
+            FILES.map((_, fileIndex) => {
               const actualFileIndex =
                 orientation === "w" ? fileIndex : 7 - fileIndex;
               const square = `${FILES[actualFileIndex]}${rank}` as Square;
@@ -399,35 +412,63 @@ export function ChessBoard({
                 <button
                   key={square}
                   type="button"
-                  role="gridcell"
-                  aria-label={`${square}${piece ? `, ${piece.color === "w" ? "white" : "black"} ${piece.type}` : ", empty"}`}
-                  aria-pressed={isSelected}
-                  disabled={!interactive}
+                  data-square={square}
+                  aria-label={`${square}${piece ? `, ${piece.color === "w" ? "white" : "black"} ${PIECE_NAMES[piece.type]}` : ", empty"}${isChecked ? ", in check" : ""}${isTarget ? ", legal move" : ""}`}
+                  aria-pressed={onMove ? isSelected : undefined}
+                  aria-disabled={!interactive}
+                  disabled={!onMove && !interactive}
+                  tabIndex={onMove && focusSquare === square ? 0 : -1}
+                  onFocus={() => setFocusSquare(square)}
                   onClick={() => chooseSquare(square)}
+                  onKeyDown={(event) => {
+                    const direction = orientation === "w" ? 1 : -1;
+                    let nextFile = actualFileIndex;
+                    let nextRank: number = rank;
+                    switch (event.key) {
+                      case "ArrowLeft": nextFile -= direction; break;
+                      case "ArrowRight": nextFile += direction; break;
+                      case "ArrowUp": nextRank += direction; break;
+                      case "ArrowDown": nextRank -= direction; break;
+                      case "Escape":
+                        setSelected(null);
+                        return;
+                      default: return;
+                    }
+                    event.preventDefault();
+                    if (nextFile >= 0 && nextFile < 8 && nextRank >= 1 && nextRank <= 8) {
+                      focusBoardSquare(`${FILES[nextFile]}${nextRank}` as Square);
+                    }
+                  }}
                   onDragStart={(event) => {
                     if (!canDrag) {
                       event.preventDefault();
                       return;
                     }
+                    dragSource.current = square;
                     setSelected(square);
                     event.dataTransfer.effectAllowed = "move";
                     event.dataTransfer.setData("text/plain", square);
                   }}
                   onDragOver={(event) => {
-                    if (selected && isTarget) {
+                    if (interactive && dragSource.current === selected && selected && isTarget) {
                       event.preventDefault();
                       event.dataTransfer.dropEffect = "move";
                     }
                   }}
                   onDrop={(event) => {
+                    if (!dragSource.current || dragSource.current !== selected || !isTarget) return;
                     event.preventDefault();
                     chooseSquare(square);
                   }}
+                  onDragEnd={() => {
+                    dragSource.current = null;
+                  }}
                   draggable={canDrag}
                   className={cn(
-                    "relative flex touch-manipulation select-none items-center justify-center p-0",
+                    "board-square relative flex touch-manipulation select-none items-center justify-center p-0",
                     dark ? "board-square-dark" : "board-square-light",
-                    interactive && piece ? "cursor-grab active:cursor-grabbing" : "",
+                    canDrag && "cursor-grab active:cursor-grabbing",
+                    interactive && isTarget && "cursor-pointer",
                     !interactive && "cursor-default",
                   )}
                 >
@@ -514,7 +555,28 @@ export function ChessBoard({
 
         {promotion ? (
           <div className="absolute inset-0 z-30 flex items-center justify-center bg-[#17231b]/60 p-4 backdrop-blur-[2px]">
-            <div className="w-full max-w-[280px] rounded-xl border border-ink/20 bg-card p-4 shadow-2xl">
+            <div
+              ref={promotionRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Choose a promotion piece"
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  setPromotion(null);
+                }
+                if (event.key !== "Tab") return;
+                const buttons = event.currentTarget.querySelectorAll("button");
+                const first = buttons[0];
+                const last = buttons[buttons.length - 1];
+                const edge = event.shiftKey ? first : last;
+                if (event.target === edge) {
+                  event.preventDefault();
+                  (event.shiftKey ? last : first)?.focus();
+                }
+              }}
+              className="w-full max-w-[280px] rounded-xl border border-ink/20 bg-card p-4 shadow-2xl"
+            >
               <p className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
                 Promote to
               </p>
@@ -525,7 +587,7 @@ export function ChessBoard({
                     type="button"
                     onClick={() => completePromotion(pieceType)}
                     className="flex aspect-square items-center justify-center rounded-lg border border-ink/15 bg-paper p-1.5 transition-colors hover:border-pine hover:bg-paper-deep"
-                    aria-label={`Promote to ${pieceType}`}
+                    aria-label={`Promote to ${PIECE_NAMES[pieceType]}`}
                   >
                     <ChessPiece piece={pieceType} color={promotion.color} />
                   </button>

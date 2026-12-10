@@ -732,8 +732,8 @@ export function AnalysisClient() {
         <div className="mt-5 flex flex-col justify-between gap-4 rounded-2xl border border-pine/20 bg-pine/[0.055] px-4 py-3 sm:flex-row sm:items-center sm:px-5">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
             <span className="font-semibold">
-              {activeGame.mode === "ai"
-                ? `You vs ${activeGame.opponent?.label ?? "Stockfish"}`
+              {activeGame.opponent
+                ? `You vs ${activeGame.opponent.label}`
                 : "Saved game"}
             </span>
             <span className="text-ink-soft">
