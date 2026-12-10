@@ -196,28 +196,12 @@ export function ThemesClient() {
                 </span>
               </div>
               <span className="rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px]">
-                {theme.id === "emberhold"
-                  ? "Emberhold · the forge at the edge of the world"
-                  : theme.id === "bloodmoon"
-                    ? "Bloodmoon · the old kingdom remembers"
-                    : theme.name}
+                {theme.name}
               </span>
             </div>
 
             <div className="p-4 sm:p-5">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="eyebrow text-ink-soft">Preview</p>
-                  <p className="display mt-1 text-3xl leading-none tracking-[-0.03em]">
-                    The whole game.
-                  </p>
-                </div>
-                <span className="rounded-full bg-lime px-2.5 py-1 font-mono text-[10px] font-semibold text-[color:var(--color-lime-ink)]">
-                  Mate in 2
-                </span>
-              </div>
-
-              <div className="theme-preview-board mt-4">
+              <div className="theme-preview-board">
                 <ChessBoard
                   fen={PREVIEW_FEN}
                   orientation="w"
@@ -285,7 +269,7 @@ export function ThemesClient() {
               <div>
                 <p className="text-sm font-semibold">Start with a preset</p>
                 <p className="mt-0.5 text-[11px] text-ink-soft">
-                  Then bend it until it breaks. Or looks right.
+                  Choose a preset, then adjust the board and pieces.
                 </p>
               </div>
               <Palette className="h-4 w-4 text-ink-soft" />
@@ -297,6 +281,7 @@ export function ThemesClient() {
                   <button
                     key={preset.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => applyTheme(preset.id)}
                     className={cn(
                       "relative rounded-xl border p-2.5 text-left transition-colors",
@@ -330,7 +315,7 @@ export function ThemesClient() {
                       ) : null}
                     </p>
                     <p className="mt-0.5 font-mono text-[9px] text-ink-soft">
-                      {preset.font} · {preset.shape}
+                      {PIECE_OPTIONS.find((option) => option.id === preset.pieces)?.label}
                     </p>
                   </button>
                 );
@@ -378,12 +363,7 @@ export function ThemesClient() {
           </section>
 
           <section className="card-surface rounded-2xl p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold">Pieces</h2>
-              <span className="font-mono text-[10px] text-ink-soft">
-                {theme.pieces === "pixel" ? "8-bit" : "hand-drawn"}
-              </span>
-            </div>
+            <h2 className="text-sm font-semibold">Pieces</h2>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {PIECE_OPTIONS.map((option) => {
                 const active = theme.pieces === option.id;
@@ -392,6 +372,7 @@ export function ThemesClient() {
                     key={option.id}
                     type="button"
                     onClick={() => setPieces(option.id)}
+                    aria-pressed={active}
                     className={cn(
                       "rounded-xl border p-3 text-left transition-colors",
                       active

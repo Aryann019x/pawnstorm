@@ -33,19 +33,16 @@ Live site: **https://pawnstorm-five.vercel.app**
 
 ![Pawnstorm theme studio](docs/themes.jpg)
 
-Pixel Grove is the house default. Pawnstorm, Arcade, Emberhold, Bloodmoon,
-Game Boy, Newsprint, and Blueprint are one click away. You can also build your
-own theme with custom colours, typefaces, pieces, and background images.
+Pixel Grove is the default. Walnut, Glacier, and Graphite pair three new board
+palettes with Staunton, Faceted, and Outline pieces. Mix any piece set with any
+preset or build your own theme with custom colours, typefaces, and backgrounds.
 
-Emberhold is the fantasy universe: animated embers, runic display type, and a
-dwarven army. The board itself stays flat everywhere: one clean grid, no tilt,
-no camera tricks, nothing between you and the position. Bloodmoon is the mature
-preset: bone-and-blood pieces, 18+ brutal captures, stylised blood, and a quick
+Emberhold uses animated embers, runic display type, and Staunton pieces.
+Bloodmoon is the mature preset: bone-and-blood pieces, 18+ brutal captures,
+stylised blood, and a quick
 impact shake. The default themes keep captures clean. No account or age
 verification is needed to use the app, but the mature themes are marked clearly
 in the studio.
-
-![Emberhold theme](docs/emberhold.jpg)
 
 ![Bloodmoon theme, 18+](docs/bloodmoon.jpg)
 

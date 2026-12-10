@@ -1,5 +1,5 @@
 export type ThemeFont = "editorial" | "pixel" | "terminal" | "clean" | "runes";
-export type PieceStyle = "fantasy" | "bone" | "dwarf" | "pixel" | "classic";
+export type PieceStyle = "fantasy" | "bone" | "pixel" | "classic" | "staunton" | "facet" | "outline";
 export type ThemeShape = "soft" | "sharp";
 export type CaptureEffect = "clean" | "brutal";
 export type BackgroundStyle = "solid" | "grid" | "scanlines" | "dots" | "gradient" | "embers" | "image";
@@ -53,8 +53,10 @@ export const FONT_OPTIONS: { id: ThemeFont; label: string; note: string }[] = [
 ];
 
 export const PIECE_OPTIONS: { id: PieceStyle; label: string; note: string }[] = [
-  { id: "fantasy", label: "Fantasy", note: "Detailed crowns, steel and attitude" },
-  { id: "dwarf", label: "Dwarves", note: "Short, broad and heavily armed" },
+  { id: "staunton", label: "Staunton", note: "Tournament shapes with broad bases" },
+  { id: "facet", label: "Faceted", note: "Angular profiles with bevelled bases" },
+  { id: "outline", label: "Outline", note: "Open shapes with two-tone edges" },
+  { id: "fantasy", label: "Fantasy", note: "Ornate crowns and armour" },
   { id: "pixel", label: "8-bit", note: "Chunky pixels with a bright rim" },
   { id: "bone", label: "Bone", note: "Blood-red pieces with a bone rim. 18+" },
   { id: "classic", label: "Silhouettes", note: "The original flat cut-outs" },
@@ -218,7 +220,7 @@ const EMBERHOLD: ThemeDefinition = {
   id: "emberhold",
   name: "Emberhold",
   font: "runes",
-  pieces: "dwarf",
+  pieces: "staunton",
   shape: "sharp",
   captures: "brutal",
   background: { type: "embers" },
@@ -264,9 +266,84 @@ const BLOODMOON: ThemeDefinition = {
   },
 };
 
+const WALNUT: ThemeDefinition = {
+  id: "walnut",
+  name: "Walnut",
+  font: "editorial",
+  pieces: "staunton",
+  shape: "soft",
+  background: { type: "solid" },
+  colors: {
+    background: "#f1e7d7",
+    surface: "#fbf4e8",
+    ink: "#2c2018",
+    accent: "#62412c",
+    secondary: "#9e432d",
+    highlight: "#f4ca72",
+    boardLight: "#e5c79f",
+    boardDark: "#9f6b47",
+    boardFrame: "#40291e",
+    pieceLight: "#fff3dc",
+    pieceLightStroke: "#483024",
+    pieceDark: "#38251d",
+    pieceDarkStroke: "#160e0b",
+  },
+};
+
+const GLACIER: ThemeDefinition = {
+  id: "glacier",
+  name: "Glacier",
+  font: "clean",
+  pieces: "facet",
+  shape: "sharp",
+  background: { type: "gradient" },
+  colors: {
+    background: "#101e2a",
+    surface: "#192e3e",
+    ink: "#e5f6fa",
+    accent: "#87e0df",
+    secondary: "#ff9b78",
+    highlight: "#adf4de",
+    boardLight: "#afcdd4",
+    boardDark: "#4f7787",
+    boardFrame: "#0e202b",
+    pieceLight: "#f4fffc",
+    pieceLightStroke: "#203941",
+    pieceDark: "#23515d",
+    pieceDarkStroke: "#091e27",
+  },
+};
+
+const GRAPHITE: ThemeDefinition = {
+  id: "graphite",
+  name: "Graphite",
+  font: "terminal",
+  pieces: "outline",
+  shape: "sharp",
+  background: { type: "dots" },
+  colors: {
+    background: "#19191d",
+    surface: "#232429",
+    ink: "#efeff1",
+    accent: "#cfcdff",
+    secondary: "#ffad84",
+    highlight: "#d7d2f8",
+    boardLight: "#767682",
+    boardDark: "#454550",
+    boardFrame: "#18181e",
+    pieceLight: "#fffdf9",
+    pieceLightStroke: "#202129",
+    pieceDark: "#24222c",
+    pieceDarkStroke: "#d7d0f2",
+  },
+};
+
 export const BUILT_IN_THEMES: ThemeDefinition[] = [
   PIXEL_GROVE,
   PAWNSTORM,
+  WALNUT,
+  GLACIER,
+  GRAPHITE,
   ARCADE,
   EMBERHOLD,
   BLOODMOON,
@@ -499,6 +576,15 @@ export function applyThemeToDocument(theme: ThemeDefinition): void {
   }
 }
 
+type StoredTheme = Omit<ThemeDefinition, "pieces"> & { pieces: PieceStyle | "dwarf" };
+
+function restoreTheme(theme: StoredTheme): ThemeDefinition {
+  return cloneTheme({
+    ...theme,
+    pieces: theme.pieces === "dwarf" ? "staunton" : theme.pieces,
+  });
+}
+
 export function loadThemeState(): ThemeState {
   if (typeof window === "undefined") {
     return { active: cloneTheme(DEFAULT_THEME), customThemes: [] };
@@ -507,15 +593,15 @@ export function loadThemeState(): ThemeState {
   try {
     const raw = window.localStorage.getItem(THEME_STORAGE_KEY);
     if (!raw) return { active: cloneTheme(DEFAULT_THEME), customThemes: [] };
-    const parsed = JSON.parse(raw) as ThemeState;
+    const parsed = JSON.parse(raw) as { active: StoredTheme; customThemes: StoredTheme[] };
 
     if (!parsed.active || !parsed.active.colors || !Array.isArray(parsed.customThemes)) {
       return { active: cloneTheme(DEFAULT_THEME), customThemes: [] };
     }
 
     return {
-      active: cloneTheme(parsed.active),
-      customThemes: parsed.customThemes.map(cloneTheme),
+      active: restoreTheme(parsed.active),
+      customThemes: parsed.customThemes.map(restoreTheme),
     };
   } catch {
     return { active: cloneTheme(DEFAULT_THEME), customThemes: [] };
